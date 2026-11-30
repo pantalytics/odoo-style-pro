@@ -200,3 +200,89 @@ class TestPanViewSession(HttpCase):
             self.assertNotIn("pan_views", info)
         finally:
             self.env.cr.execute("ALTER TABLE pan_view_not_yet RENAME TO pan_view")
+
+
+# Waits until a check returns something truthy; any thrown error fails the test.
+DEFAULTS_JS = """
+const waitFor = async (check, label) => {
+    for (let attempt = 0; attempt < 100; attempt++) {
+        const found = await check();
+        if (found) {
+            return found;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw new Error("Defaults: not found: " + label);
+};
+const one = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const text = (el) => (el ? el.textContent : "").replace(/\\s+/g, " ").trim();
+const facets = () => all(".o_searchview_facet").map(text);
+const expect = (condition, message) => {
+    if (!condition) {
+        throw new Error("Defaults: " + message);
+    }
+};
+const saved = async () => {
+    const views = await odoo.__WOWL_DEBUG__.root.env.services.orm.call("pan.view", "get_user_views", []);
+    return views["res.partner"]?.list?.mine || null;
+};
+"""
+
+
+@tagged("post_install", "-at_install")
+class TestPanViewDefaults(HttpCase):
+    def test_action_defaults_are_not_saved(self):
+        """What an action switches on by itself (search_default_*) belongs to that
+        action. Changing the search there saves only what the user added, so
+        another action on the model does not open with the first one's defaults (#88)."""
+        self.env["pan.view"].search([]).unlink()
+        admin = self.env.ref("base.user_admin")
+        action = self.env["ir.actions.act_window"].create(
+            {
+                "name": "Companies of a salesperson",
+                "res_model": "res.partner",
+                "view_mode": "list,form",
+                "context": repr(
+                    {
+                        "search_default_type_company": 1,
+                        "search_default_user_id": admin.id,
+                        "search_default_salesperson": 1,
+                    }
+                ),
+            }
+        )
+        first = (
+            DEFAULTS_JS
+            + """
+(async () => {
+    await waitFor(() => one(".o_list_view") && facets().length === 3, "the action's three default facets");
+    one(".o_searchview_dropdown_toggler").click();
+    const archived = await waitFor(
+        () => all(".o_filter_menu .dropdown-item").find((el) => text(el) === "Archived"),
+        "the Archived filter"
+    );
+    archived.click();
+    await waitFor(() => facets().length === 4, "the added filter");
+    const view = await waitFor(saved, "the saved view");
+    const filter = JSON.stringify(view.filter);
+    const only = view.filter.length === 1 && view.filter[0].type === "filter" && view.filter[0].name === "inactive";
+    expect(only, "saved filter: " + filter);
+    expect(!(view.group_by || []).length, "saved group by: " + JSON.stringify(view.group_by));
+    console.log("test successful");
+})().catch((error) => console.error(error.message));
+"""
+        )
+        self.browser_js(f"/odoo/action-{action.id}", first, login="admin")
+        second = (
+            DEFAULTS_JS
+            + """
+(async () => {
+    await waitFor(() => one(".o_view_controller") && one(".o_searchview_facet"), "the contacts with a facet");
+    const shown = facets();
+    expect(shown.length === 1 && shown[0].includes("Archived"), "facets: " + shown.join(" | "));
+    console.log("test successful");
+})().catch((error) => console.error(error.message));
+"""
+        )
+        self.browser_js("/odoo/action-base.action_partner_form", second, login="admin")
