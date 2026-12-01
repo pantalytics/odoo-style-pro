@@ -1,6 +1,6 @@
 {
     "name": "Style Pro",
-    "version": "19.0.1.13.1",
+    "version": "19.0.1.13.3",
     "images": ["static/description/banner.png"],
     "summary": "Modern Pantalytics brand theme for Odoo backend",
     "description": """
@@ -51,6 +51,7 @@
             "pan_style_pro/static/src/js/pan_field_list.js",
             "pan_style_pro/static/src/js/patches/list_columns_patch.js",
             "pan_style_pro/static/src/js/patches/search_view_patch.js",
+            "pan_style_pro/static/src/js/patches/statusbar_patch.js",
             "pan_style_pro/static/src/js/pan_detail.js",
             "pan_style_pro/static/src/js/home_menu_community.js",
             "pan_style_pro/static/src/js/home_menu_service.js",

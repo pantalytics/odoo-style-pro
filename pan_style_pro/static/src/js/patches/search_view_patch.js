@@ -18,7 +18,19 @@ import { panViews } from "@pan_style_pro/js/pan_view_store";
 // storing it too added it a second time on every open. Same for the group by
 // a favorite carries. A favorite picked by hand is not restored.
 //
+// What the action switched on itself (search_default_*) is not saved: it
+// belongs to that action, and saving it would add it to every other action
+// on the model. A milestone's tasks would then hide the tasks of every other
+// project (#88). Only what the user added is the user's view.
+//
 // Lists in dialogs (choose a record) are left alone.
+
+/** The search value an action set by default on a field, as JSON, or null. */
+function defaultValue(item) {
+    return item.isDefault && item.defaultAutocompleteValue
+        ? JSON.stringify(item.defaultAutocompleteValue.value)
+        : null;
+}
 
 /** The search bar as facets, in the shape pan.view stores. */
 function serializeFacets(searchModel) {
@@ -27,6 +39,9 @@ function serializeFacets(searchModel) {
     for (const group of searchModel._getGroups()) {
         for (const active of group.activeItems) {
             const item = searchModel.searchItems[active.searchItemId];
+            if (item.isDefault && item.type !== "field") {
+                continue;
+            }
             switch (item.type) {
                 case "filter":
                     if (item.name) {
@@ -42,6 +57,9 @@ function serializeFacets(searchModel) {
                     break;
                 case "field":
                     for (const { label, value, operator } of active.autocompleteValues || []) {
+                        if (JSON.stringify(value) === defaultValue(item)) {
+                            continue;
+                        }
                         const facet = { type: "field", name: item.fieldName, value, label: String(label ?? "") };
                         if (typeof operator === "string") {
                             facet.operator = operator;
@@ -75,11 +93,14 @@ patch(SearchModel.prototype, {
         return { filter: serializeFacets(this), group_by: this.panGroupBy() };
     },
 
-    /** The group by of the search bar's group by items, not a favorite's. */
+    /** The group by of the search bar's group by items, not a favorite's or the action's. */
     panGroupBy() {
         const groupBy = [];
         for (const { searchItemId, intervalId } of this.query) {
             const item = this.searchItems[searchItemId];
+            if (item.isDefault) {
+                continue;
+            }
             if (item.type === "groupBy") {
                 groupBy.push(item.fieldName);
             } else if (item.type === "dateGroupBy") {

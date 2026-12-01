@@ -72,6 +72,18 @@ $-pan-statusbar-md: 768px;
         color: var(--pan-text) !important;
       }
     }
+
+    // Too narrow for any step: Odoo shows one dropdown with the current step
+    // (not an .o_arrow_button on desktop). Read it as the current step, not
+    // as a faded disabled button.
+    > .dropdown-toggle:not(.o_arrow_button) {
+      border: 0 !important;
+      border-radius: var(--o-statusbar-radius) !important;
+      background-color: var(--pan-border) !important;
+      color: var(--pan-text) !important;
+      font-weight: 500;
+      opacity: 1;
+    }
   }
 
   // Phone: the single dropdown is an ordinary outlined button, no arrow.

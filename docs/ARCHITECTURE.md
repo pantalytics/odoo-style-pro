@@ -55,7 +55,8 @@ pan_style_pro/
 │       │       ├── home_menu_community_patch.js
 │       │       ├── kanban_mobile_sortable_patch.js
 │       │       ├── list_columns_patch.js
-│       │       └── search_view_patch.js
+│       │       ├── search_view_patch.js
+│       │       └── statusbar_patch.js
 │       ├── scss/
 │       │   ├── _chatter.scss
 │       │   ├── _components.scss
