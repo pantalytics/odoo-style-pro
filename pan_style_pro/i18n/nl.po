@@ -41,6 +41,18 @@ msgstr "Mijn weergave herstellen"
 #. module: pan_style_pro
 #. odoo-javascript
 #: code:addons/pan_style_pro/static/src/xml/list_columns.xml:0
+msgid "Everyone's view: set by an administrator"
+msgstr "Weergave van iedereen: ingesteld door een beheerder"
+
+#. module: pan_style_pro
+#. odoo-javascript
+#: code:addons/pan_style_pro/static/src/xml/list_columns.xml:0
+msgid "Only administrators can change the view for everyone."
+msgstr "Alleen beheerders kunnen de weergave van iedereen wijzigen."
+
+#. module: pan_style_pro
+#. odoo-javascript
+#: code:addons/pan_style_pro/static/src/xml/list_columns.xml:0
 msgid "Reset everyone's view"
 msgstr "Weergave van iedereen herstellen"
 
