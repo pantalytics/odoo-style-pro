@@ -29,6 +29,12 @@
                 <DropdownItem t-if="panCanEditShared" class="'pan-view-scope-shared'" closingMode="'none'" onSelected="() => this.panSetScope('shared')">
                     <span class="d-flex align-items-center"><i class="fa fa-fw me-2" t-att-class="panScope === 'shared' ? 'fa-check' : ''"/><span class="text-truncate">Everyone's view</span></span>
                 </DropdownItem>
+                <!-- Users who may not edit everyone's view still learn that it
+                     exists and who sets it (#108). Text only, not a button. -->
+                <div t-if="!panCanEditShared" class="pan-view-scope-shared-locked d-flex align-items-center px-3 py-1 text-muted"
+                     title="Only administrators can change the view for everyone.">
+                    <i class="fa fa-fw fa-lock me-2"/><span class="text-truncate">Everyone's view: set by an administrator</span>
+                </div>
                 <DropdownItem t-if="panScopeHasView" class="'pan-view-reset'" onSelected="() => this.panResetView()">
                     <span class="d-flex align-items-center"><i class="fa fa-fw fa-undo me-2"/><span class="text-truncate" t-if="panScope === 'mine'">Reset my view</span><span class="text-truncate" t-else="">Reset everyone's view</span></span>
                 </DropdownItem>
