@@ -25,7 +25,8 @@ class PanSmartSearchGlobal(models.AbstractModel):
     @api.model
     def search_everywhere(self, term):
         term = (term or "").strip()
-        if len(term) < MIN_TERM_LENGTH or not self.env["base"]._pan_smart_search_enabled():
+        base = self.env["base"]
+        if len(term) < MIN_TERM_LENGTH or not base._pan_smart_search_enabled() or not base._pan_smart_search_fits(term):
             return []
         selects = []
         for model_name in self._pan_smart_search_models():
