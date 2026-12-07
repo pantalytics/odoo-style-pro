@@ -46,6 +46,13 @@ SHORT_WORD_LENGTH = 4
 # neighbouring letters swapped ("pijpbuegel" -> "pijpbeugel"), which trigram
 # similarity misses at a threshold that does not add noise.
 SWAP_MIN_LENGTH = 5
+# ... and at most this long: the variants grow with the word, and no real
+# word is longer.
+SWAP_MAX_LENGTH = 32
+# Longer terms, or terms with more words, get Odoo's plain name search: every
+# word is OR-ed over every path, so a pasted paragraph would be one huge query.
+MAX_TERM_LENGTH = 200
+MAX_WORDS = 12
 # A trigram index only serves LIKE patterns of 3+ characters; shorter words
 # match the name literally, without accent folding (a seq scan otherwise).
 FOLD_MIN_LENGTH = 3
@@ -127,6 +134,10 @@ class Base(models.AbstractModel):
     def _search_x_smart_search(self, operator, value):
         if operator != "ilike" or not isinstance(value, str):
             return NotImplemented
+        if not (self._pan_smart_search_enabled() and self._pan_smart_search_fits(value)):
+            # Off, or a user without it (portal), or too long: a domain that
+            # names the field still works, as Odoo's own name search.
+            return Domain("display_name", "ilike", value)
         # The global search looks a record up by name, like a dropdown does:
         # the dropdown fields are fewer and cheaper than the search view's.
         if self.env.context.get("pan_smart_search_dropdown_paths"):
@@ -387,6 +398,11 @@ class Base(models.AbstractModel):
         return words
 
     @api.model
+    def _pan_smart_search_fits(self, term):
+        """Short enough for a smart search; see MAX_TERM_LENGTH."""
+        return len(term or "") <= MAX_TERM_LENGTH and len(self._pan_smart_search_words(term)) <= MAX_WORDS
+
+    @api.model
     def _pan_smart_search_threshold(self):
         params = self.env["ir.config_parameter"].sudo()
         if hasattr(params, "get_float"):  # Odoo 20 replaced get_param with typed getters
@@ -539,7 +555,7 @@ class Base(models.AbstractModel):
             # (that only added near-misses: 1,165 hits instead of 1,070, and
             # three times the time).
             options = [literal, SQL("%s <%% %s", folded, text)]
-            if len(folded) >= SWAP_MIN_LENGTH:
+            if SWAP_MIN_LENGTH <= len(folded) <= SWAP_MAX_LENGTH:
                 # One regular expression, not one LIKE per variant: separate
                 # ORs made PostgreSQL drop the index and fold every row a dozen
                 # times (3.4 s). Letters only (fuzzy words), so no escaping.
@@ -657,7 +673,13 @@ class Base(models.AbstractModel):
     @api.model
     def web_search_read(self, domain, specification, offset=0, limit=None, order=None, count_limit=None):
         term = self._pan_smart_search_term(domain)
-        if not term or order or not self._pan_smart_search_eligible():
+        if (
+            not term
+            or order
+            or not self._pan_smart_search_eligible()
+            or not self._pan_smart_search_enabled()
+            or not self._pan_smart_search_fits(term)
+        ):
             return super().web_search_read(domain, specification, offset, limit, order, count_limit)
         records = self._pan_smart_search_ranked(domain, term, offset, limit, specification.keys())
         values = records.web_read(specification)
@@ -696,6 +718,7 @@ class Base(models.AbstractModel):
         return (
             operator == "ilike"
             and bool(self._pan_smart_search_words(name))
+            and self._pan_smart_search_fits(name)
             and self._pan_smart_search_eligible()
             and self._pan_smart_search_enabled()
         )
