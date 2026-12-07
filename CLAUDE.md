@@ -61,10 +61,20 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details.
 - CSS classes: `pan-` prefix for any new classes (e.g. `.pan-navbar-search`)
 - Do not prefix classes that purely override existing Odoo classes
 
-## Branches
+## Branches and environments
 
-`main` is the source: every PR goes there. `19.0` and `20.0` are release
-branches, merged from `main`; Cloudpepper and Odoo.sh deploy from them.
+Release route decided 1-12-2026 (vault `💻 Product/Infra/Release route per kind of project`):
+
+- `main` is **staging**. Work in feature branches and open PRs against `main`. CloudPepper
+  staging instances follow `main` and update on every push (auto-update and auto-upgrade on).
+- Version branches (`19.0`, and `18.0`/`20.0` where they exist) are **production**. Update
+  them only by promoting `main` into them; never commit to a version branch directly.
+  Production instances do not auto-update.
+- A customer in a freeze before go-live (Juffermans until 4-1-2027) gets a version-branch
+  change on production only through a deliberate deploy.
+- CloudPepper stores the branch and the deploy flags per instance, even though the addon
+  has one id. A restore or refresh of staging turns the flags off: check them in the
+  dashboard afterwards, one flag per call.
 
 ## CI
 
