@@ -437,32 +437,57 @@ class Base(models.AbstractModel):
         properties = {path: definition for path, definition in properties.items() if path in paths}
         paths = [path for path in paths if path not in properties]
         sources = self._pan_smart_search_content_sources() if content else ()
+        linked_names = not self.env.context.get("pan_smart_search_own_name_only")
         word_domains = []
         for word in words:
-            searched = paths if len(word) >= SHORT_WORD_LENGTH or not name else [name]
+            short = bool(name) and len(word) < SHORT_WORD_LENGTH
+            searched = [name] if short else paths
             options = [Domain(path, "ilike", word) for path in searched]
+            if short and linked_names:
+                # A short word also matches the name of a directly linked
+                # record, literally: "VST Arminius BV" finds the orders of that
+                # customer. Names only, never its codes or email addresses.
+                options += [
+                    Domain(path, "any", Domain("id", "in", comodel._pan_smart_search_short_name_query(word)))
+                    for path, comodel in self._pan_smart_search_linked(paths)
+                ]
             for path, definition in properties.items():
                 options += self._pan_smart_search_property_options(path, definition, word)
             if name and len(fold(word)) >= FOLD_MIN_LENGTH:
                 # The name, accent-insensitive ("muller" finds "Müller"), with
                 # typos for longer words.
                 options.append(Domain("id", "in", self._pan_smart_search_name_query(word)))
-            if name and self._pan_smart_search_fuzzy(word) and not self.env.context.get("pan_smart_search_own_name_only"):
+            if name and self._pan_smart_search_fuzzy(word) and linked_names:
                 # Also in the name of directly linked records: "gemini
                 # furnitre" finds the orders of Gemini Furniture.
-                for path in searched:
-                    field = self._fields.get(path)
-                    if field and field.type == "many2one":
-                        comodel = self.env[field.comodel_name]
-                        # Only models that take part themselves: technical
-                        # comodels (ir.model.fields, ...) are large and unindexed.
-                        if comodel._pan_smart_search_eligible():
-                            linked = Domain("id", "in", comodel._pan_smart_search_name_query(word))
-                            options.append(Domain(path, "any", linked))
+                for path, comodel in self._pan_smart_search_linked(searched):
+                    linked = Domain("id", "in", comodel._pan_smart_search_name_query(word))
+                    options.append(Domain(path, "any", linked))
             if (written := self._pan_smart_search_content_domain(word, sources)) is not None:
                 options.append(written)
             word_domains.append(Domain.OR(options))
         return Domain.AND(word_domains)
+
+    @api.model
+    def _pan_smart_search_linked(self, paths):
+        """(path, comodel) of the many2one fields among `paths` whose comodel
+        takes part in smart search itself. Technical comodels
+        (ir.model.fields, ...) are large and unindexed."""
+        for path in paths:
+            field = self._fields.get(path)
+            if field and field.type == "many2one":
+                comodel = self.env[field.comodel_name]
+                if comodel._pan_smart_search_eligible():
+                    yield path, comodel
+
+    @api.model
+    def _pan_smart_search_short_name_query(self, word):
+        """Records whose name contains the short `word` literally: folded with
+        the trigram index from three characters, a plain ilike below that
+        (no index serves a pattern that short)."""
+        if len(fold(word)) >= FOLD_MIN_LENGTH:
+            return self._pan_smart_search_name_query(word)
+        return self.with_context(active_test=False)._search([(self._pan_smart_search_name_field(), "ilike", word)])
 
     @api.model
     def _pan_smart_search_name_expression(self, column, fname):

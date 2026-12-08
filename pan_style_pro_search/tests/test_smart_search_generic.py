@@ -87,6 +87,44 @@ class TestSmartSearchGeneric(TransactionCase):
         found = self.env["res.partner"].search([("id", "=", person.id), ("x_smart_search", "ilike", "kuipers noordenvld")])
         self.assertEqual(found, person)
 
+    def test_short_words_in_linked_record_name(self):
+        """Short words ("vos", "al") match the name of a linked record too,
+        not only the record's own name. Works without pg_trgm."""
+        user = self.env["res.users"].create({"name": "Al Vos", "login": "al.vos@smart-search.example"})
+        partner = self.env["res.partner"].create({"name": "Bakkerij Zonneveld", "user_id": user.id})
+        scope = [("id", "=", partner.id)]
+        for term in ("zonneveld vos", "zonneveld al vos", "vos"):
+            found = self.env["res.partner"].search(scope + [("x_smart_search", "ilike", term)])
+            self.assertEqual(found, partner, term)
+        # Still every word must match, and only names: not the user's login.
+        for term in ("zonneveld xyz", "zonneveld sm"):
+            self.assertFalse(self.env["res.partner"].search(scope + [("x_smart_search", "ilike", term)]), term)
+
+    def test_sale_order_by_short_customer_words(self):
+        """Task 1444: "VST Arminius BV" and "24 ID Check jj" found no orders,
+        because "VST", "BV", "24", "ID" and "jj" only matched the order
+        number. Every word now also matches the customer's name."""
+        if "sale.order" not in self.env:
+            self.skipTest("Sales is not installed")
+        Partner = self.env["res.partner"]
+        vst = Partner.create({"name": "VST Arminius BV", "is_company": True, "ref": "DEB-Q7"})
+        check = Partner.create({"name": "24 ID Check jj", "is_company": True})
+        orders = self.env["sale.order"].create([{"partner_id": vst.id}, {"partner_id": check.id}])
+        scope = [("id", "in", orders.ids)]
+
+        def search(term):
+            return self.env["sale.order"].search(scope + [("x_smart_search", "ilike", term)])
+
+        for term in ("VST Arminius BV", "vst", "Arminius bv", "VST Arminius"):
+            self.assertEqual(search(term), orders[0], term)
+        for term in ("24 ID Check jj", "24 id", "check jj"):
+            self.assertEqual(search(term), orders[1], term)
+        # The list view goes through web_search_read: ranked, same hits.
+        result = self.env["sale.order"].web_search_read(scope + [("x_smart_search", "ilike", "VST Arminius BV")], {"name": {}})
+        self.assertEqual([r["id"] for r in result["records"]], orders[0].ids)
+        # A short word still does not match inside a code of the linked record.
+        self.assertFalse(search("q7"))
+
     def test_inherited_name_whose_parent_has_no_name_field(self):
         """res.users gets `name` from res.partner via _inherits; the fuzzy match
         must use that exact field on the parent, whatever the parent's own
