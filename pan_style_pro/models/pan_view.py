@@ -3,13 +3,18 @@ import logging
 import psycopg2
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
 # What a view may carry, and the shape each part must have. Keys outside this
 # set are refused, so the web client cannot smuggle state into the row.
 VIEW_PARTS = ("columns", "sort", "filter", "group_by", "detail")
+
+# Whose view it is and what it is a view of. Set when the row is made; only an
+# administrator changes them afterwards, or a user could hand a view to
+# someone else or turn their own into everyone's.
+FIXED_FIELDS = ("user_id", "res_model", "view_type")
 
 # How much a card shows (the detail level, on the kanban view of a model):
 # 1 its title, 2 its title and text, 3 everything, the model's own card.
@@ -118,6 +123,32 @@ class PanView(models.Model):
             )
         return isinstance(facet["domain"], list) and isinstance(facet.get("label", ""), str)
 
+    def write(self, vals):
+        fixed = sorted(set(vals) & set(FIXED_FIELDS))
+        if fixed and not (self.env.su or self.env.user.has_group("base.group_system")):
+            raise AccessError(self.env._("Only an administrator can change whose view this is: %s", ", ".join(fixed)))
+        return super().write(vals)
+
+    def _known_field(self, name):
+        """Does the view's model have this field? Checked on the first part of
+        a path (partner_id.name) or a grouping (date:month)."""
+        if self.res_model not in self.env:
+            return False
+        return name.split(".")[0].split(":")[0] in self.env[self.res_model]._fields
+
+    @api.constrains("res_model", "sort")
+    def _check_fields_exist(self):
+        """A sort on a field the model does not have fails the list of
+        everyone who gets the view."""
+        for record in self:
+            if record.res_model not in self.env:
+                raise ValidationError(self.env._("Unknown model: %s", record.res_model))
+            sort = record._part("sort")
+            names = [item["name"] for item in sort or [] if isinstance(item, dict) and isinstance(item.get("name"), str)]
+            unknown = [name for name in names if not record._known_field(name)]
+            if unknown:
+                raise ValidationError(self.env._("Unknown fields in sort: %s", ", ".join(unknown)))
+
     @api.constrains("columns", "sort", "filter", "group_by", "detail")
     def _check_shape(self):
         for record in self:
@@ -160,7 +191,11 @@ class PanView(models.Model):
 
     def _to_dict(self):
         self.ensure_one()
-        return {part: self._part(part) for part in VIEW_PARTS if self._part(part) is not None}
+        view = {part: self._part(part) for part in VIEW_PARTS if self._part(part) is not None}
+        if "sort" in view:
+            # Stored before the check above, or the field is gone since.
+            view["sort"] = [item for item in view["sort"] if self._known_field(item["name"])]
+        return view
 
     def _find(self, res_model, view_type, shared):
         return self.search(

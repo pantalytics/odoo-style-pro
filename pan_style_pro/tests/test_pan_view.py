@@ -1,3 +1,5 @@
+import json
+
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
 
@@ -158,6 +160,54 @@ class TestPanView(TransactionCase):
         Admin.reset("res.partner", shared=True)
         self.assertEqual(Melle.get_user_views()["res.partner"]["list"]["shared"], None)
         self.assertEqual(Melle.get_user_views()["res.partner"]["list"]["mine"], {"columns": [{"name": "phone"}]})
+
+    def test_owner_model_and_type_are_fixed(self):
+        """A user cannot hand their view to someone else, turn it into the
+        shared view, or move it to another model or view type."""
+        Melle, Ron = self._views(self.melle), self._views(self.ron)
+        Melle.save("res.partner", {"columns": COLUMNS})
+        row = Melle.search([("res_model", "=", "res.partner")])
+        for values in (
+            {"user_id": False},
+            {"user_id": self.ron.id},
+            {"user_id": self.melle.id},
+            {"res_model": "res.users"},
+            {"view_type": "kanban"},
+        ):
+            with self.subTest(values=values), self.assertRaises(AccessError):
+                row.write(values)
+        self.assertEqual(row.user_id, self.melle)
+        self.assertEqual(Ron.get_user_views(), {})
+        self.assertEqual(Melle.get_user_views()["res.partner"]["list"]["shared"], None)
+        # an administrator still can
+        self.env["pan.view"].browse(row.id).write({"user_id": self.ron.id})
+        self.assertEqual(Ron.get_user_views()["res.partner"]["list"]["mine"], {"columns": COLUMNS})
+
+    def test_unknown_model_or_sort_field_is_refused(self):
+        Melle = self._views(self.melle)
+        with self.assertRaises(ValidationError):
+            Melle.save("no.such.model", {"columns": []})
+        with self.assertRaises(ValidationError):
+            Melle.save("res.partner", {"sort": [{"name": "no_such_field", "asc": True}]})
+        with self.assertRaises(ValidationError):
+            self.env["pan.view"].save("res.partner", {"sort": [{"name": "no_such_field"}]}, shared=True)
+        self.assertFalse(Melle.get_user_views())
+        # related paths and count stay allowed
+        Melle.save("res.partner", {"sort": [{"name": "parent_id", "asc": True}, {"name": "email", "asc": False}]})
+
+    def test_unknown_sort_field_is_skipped_on_load(self):
+        """A view stored before the check, or a field removed since, must not
+        break the list of everyone who gets it."""
+        shared = self.env["pan.view"].save("res.partner", {"columns": COLUMNS}, shared=True)
+        self.assertEqual(shared, {"columns": COLUMNS})
+        row = self.env["pan.view"].search([("res_model", "=", "res.partner"), ("user_id", "=", False)])
+        self.env.cr.execute(
+            "UPDATE pan_view SET sort = %s WHERE id = %s",
+            [json.dumps([{"name": "gone", "asc": True}, {"name": "email", "asc": False}]), row.id],
+        )
+        row.invalidate_recordset()
+        view = self._views(self.melle).get_user_views()["res.partner"]["list"]["shared"]
+        self.assertEqual(view["sort"], [{"name": "email", "asc": False}])
 
     def test_row_goes_with_user(self):
         self._views(self.ron).save("res.partner", {"columns": COLUMNS})
