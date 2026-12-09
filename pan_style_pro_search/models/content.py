@@ -18,7 +18,7 @@ from odoo import api, fields, models, tools
 from odoo.fields import Domain
 from odoo.tools import SQL
 
-from .base import GROUP, fold
+from .base import GROUP, MAX_WORDS, fold
 
 _logger = logging.getLogger(__name__)
 
@@ -318,7 +318,10 @@ class Base(models.AbstractModel):
         the values of one facet ("koppeling or persleiding"). Read as the
         user, through the ORM: only records they can read, only text they can
         read."""
+        if not self._pan_smart_search_enabled():
+            return {}
         terms = [terms] if isinstance(terms, str) else list(terms)
+        terms = [term for term in terms[:MAX_WORDS] if isinstance(term, str) and self._pan_smart_search_fits(term)]
         # Per term: its content words, folded.
         alternatives = [[fold(w) for w in self._pan_smart_search_words(term) if content_word(w)] for term in terms]
         words = list(dict.fromkeys(word for alternative in alternatives for word in alternative))
