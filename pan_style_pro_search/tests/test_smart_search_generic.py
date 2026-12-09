@@ -1,4 +1,6 @@
-from odoo.tests import TransactionCase, tagged
+from unittest.mock import patch
+
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from odoo.addons.pan_style_pro_search.models.base import MAX_PATHS
 
@@ -66,6 +68,58 @@ class TestSmartSearchGeneric(TransactionCase):
         self._set(True)
         smart = self.env["res.country"].web_name_search("kingdom united", {"display_name": {}})
         self.assertEqual(smart[0]["id"], self.env.ref("base.uk").id)
+
+    def _no_smart_search(self, model):
+        """Fails the test if `model` builds a smart search domain."""
+        def refuse(*args, **kwargs):
+            raise AssertionError("smart search ran")
+        return patch.object(type(self.env[model]), "_pan_smart_search_domain", refuse)
+
+    def test_setting_off_is_a_plain_name_search(self):
+        """Off, the field still answers a domain that names it, as a plain
+        name search: no typos, no word order, no smart search queries."""
+        self._set(False)
+        Country = self.env["res.country"]
+        with self._no_smart_search("res.country"):
+            self.assertIn(self.env.ref("base.nl"), Country.search([("x_smart_search", "ilike", "netherlands")]))
+            self.assertFalse(Country.search([("x_smart_search", "ilike", "netherlnds")]))
+            self.assertFalse(Country.search([("x_smart_search", "ilike", "kingdom united")]))
+
+    def test_user_without_smart_search_gets_a_plain_name_search(self):
+        portal = new_test_user(self.env, "pan_portal_search", groups="base.group_portal")
+        Country = self.env["res.country"].with_user(portal)
+        with self._no_smart_search("res.country"):
+            self.assertIn(self.env.ref("base.nl"), Country.search([("x_smart_search", "ilike", "netherlands")]))
+
+    def test_long_terms_are_a_plain_name_search(self):
+        Country = self.env["res.country"]
+        too_long = "netherlands " + "a" * 1000
+        too_many_words = " ".join(f"w{i}" for i in range(40))
+        with self._no_smart_search("res.country"):
+            for term in (too_long, too_many_words):
+                with self.subTest(term=term[:20]):
+                    self.assertFalse(Country.search([("x_smart_search", "ilike", term)]))
+                    self.assertFalse(Country.web_search_read([("x_smart_search", "ilike", term)], {})["records"])
+                    self.assertFalse(Country.web_name_search(term, {"display_name": {}}))
+
+    def test_no_letter_swaps_for_long_words(self):
+        """Swapping neighbouring letters is for typos in real words; a long
+        string would only make a long regular expression."""
+        if not self.env.registry.has_trigram:
+            self.skipTest("pg_trgm is not installed in this database")
+        Country = self.env["res.country"].with_context(pan_smart_search_always_fuzzy=True)
+        swapped = []
+        original = type(Country)._pan_smart_search_swaps
+
+        def spy(model, word):
+            swapped.append(word)
+            return original(model, word)
+
+        with patch.object(type(Country), "_pan_smart_search_swaps", spy):
+            Country._pan_smart_search_name_query("netherlnds")
+            self.assertEqual(swapped, ["netherlnds"])
+            Country._pan_smart_search_name_query("ab" * 40)
+            self.assertEqual(swapped, ["netherlnds"])
 
     def test_trigram_index_for_large_tables(self):
         if not self.env.registry.has_trigram:
