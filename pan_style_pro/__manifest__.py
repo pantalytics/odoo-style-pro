@@ -1,6 +1,6 @@
 {
-    "name": "Style Pro",
-    "version": "19.0.1.13.5",
+    "name": "Open Style",
+    "version": "19.0.1.13.6",
     "images": ["static/description/banner.png"],
     "summary": "Modern Pantalytics brand theme for Odoo backend",
     "description": """
