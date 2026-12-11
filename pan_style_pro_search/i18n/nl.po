@@ -51,8 +51,8 @@ msgstr ""
 
 #. module: pan_style_pro_search
 #: model:res.groups,comment:pan_style_pro_search.group_smart_search
-msgid "Search bars and dropdowns use smart search. Managed by Settings > Style Pro."
-msgstr "Zoekbalken en dropdowns gebruiken slim zoeken. Beheerd via Instellingen > Style Pro."
+msgid "Search bars and dropdowns use smart search. Managed by Settings > Open Style."
+msgstr "Zoekbalken en dropdowns gebruiken slim zoeken. Beheerd via Instellingen > Open Style."
 
 #. module: pan_style_pro_search
 #: model:ir.cron,cron_name:pan_style_pro_search.ir_cron_smart_search_indexes

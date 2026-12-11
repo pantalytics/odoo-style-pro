@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="Style Pro" string="Style Pro" name="pan_style_pro">
+                <app data-string="Open Style" string="Open Style" name="pan_style_pro">
                     <h2>Colors</h2>
                     <div class="row mt-4 o_settings_container">
                         <div class="col-12 o_setting_box">

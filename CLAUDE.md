@@ -2,7 +2,7 @@
 
 ## Project
 
-`odoo-style-pro` — Style Pro by Pantalytics for Odoo 19 and 20 (Community + Enterprise).
+`odoo-style-pro` — Open Style by Pantalytics (formerly Style Pro) for Odoo 19 and 20 (Community + Enterprise).
 
 Gives Odoo a modern, consumer-grade look and feel (think Linear/Vercel) using the Pantalytics brand. Four Odoo modules: `pan_style_pro` (Community-compatible base), `pan_style_pro_enterprise` (auto-install bridge for Enterprise features), `pan_style_pro_knowledge` (auto-install bridge for the public Knowledge sidebar) and `pan_style_pro_search` (smart search in every model, off by default; see docs/SMART_SEARCH.md).
 
@@ -36,13 +36,13 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details.
 | `pan_style_pro` | `web` | No | All Community-compatible styling, navbar search bar, app icons |
 | `pan_style_pro_enterprise` | `pan_style_pro`, `web_enterprise` | **Yes** | Home menu patch, dark mode tokens |
 | `pan_style_pro_knowledge` | `pan_style_pro_enterprise`, `website_knowledge` | **Yes** | Public Knowledge sidebar: a caret only on pages with children. One JSON route, one OWL patch, one template extension |
-| `pan_style_pro_search` | `pan_style_pro`, `mail` | **Yes** | Smart search in every model: words in any order, typos (pg_trgm), best match first. Fields come from each model's search view; descriptions and chatter through a full-text index. Off until switched on in Settings > Style Pro. See [docs/SMART_SEARCH.md](docs/SMART_SEARCH.md) |
+| `pan_style_pro_search` | `pan_style_pro`, `mail` | **Yes** | Smart search in every model: words in any order, typos (pg_trgm), best match first. Fields come from each model's search view; descriptions and chatter through a full-text index. Off until switched on in Settings > Open Style. See [docs/SMART_SEARCH.md](docs/SMART_SEARCH.md) |
 
 ## Conventions
 
 ### Odoo module
 - Module technical name: `pan_style_pro`
-- Module display name: "Style Pro" (like "Mail Pro"; the company is in `author`)
+- Module display name: "Open Style" (free apps of ours are called Open; paid ones Pro, like "Mail Pro"; the company is in `author`)
 - All custom CSS/SCSS must use `--pan-` prefixed tokens — never hardcode colors or fonts. Accent tints: `rgba(var(--pan-accent-rgb), x)` (lint fails on a hardcoded accent in hex or rgb)
 - OWL patches use `patch()` from `@web/core/utils/patch` — never replace components wholesale
 - Enterprise-only code goes in `pan_style_pro_enterprise/`

@@ -1,7 +1,7 @@
 {
-    "name": "Style Pro — Enterprise",
-    "version": "19.0.1.3.0",
-    "summary": "Enterprise extensions for Pantalytics Style Pro (home menu, dark mode, Knowledge)",
+    "name": "Open Style — Enterprise",
+    "version": "19.0.1.3.1",
+    "summary": "Enterprise extensions for Open Style (home menu, dark mode, Knowledge)",
     "description": """
         Adds Enterprise-specific styling: home menu search bar, dark mode tokens,
         and a docs-site look for Knowledge, internal and public.
