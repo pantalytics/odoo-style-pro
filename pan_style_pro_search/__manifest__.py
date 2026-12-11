@@ -1,6 +1,6 @@
 {
-    "name": "Style Pro Search",
-    "version": "19.0.2.6.3",
+    "name": "Open Style Search",
+    "version": "19.0.2.6.4",
     "summary": "Google-style search in every Odoo model: words in any order, typos, best match first",
     "description": """
         Adds "Smart search" as the first option of every search bar, search
@@ -14,8 +14,8 @@
         untouched. Descriptions and the chatter (emails, notes) are searched
         through a full-text index, for whatever the user may read.
 
-        Installs automatically with Style Pro and is off until switched on in
-        Settings > Style Pro > Search. See docs/SMART_SEARCH.md.
+        Installs automatically with Open Style and is off until switched on in
+        Settings > Open Style > Search. See docs/SMART_SEARCH.md.
     """,
     "author": "Pantalytics",
     "website": "https://pantalytics.com",

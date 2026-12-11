@@ -1,8 +1,8 @@
-# Style Pro for Odoo 19 and 20
+# Open Style for Odoo 19 and 20
 
 A modern, consumer-grade UI theme for Odoo 19 — inspired by the design language of Linear and Vercel. Built and maintained by [Pantalytics](https://pantalytics.com).
 
-![Pantalytics Style Pro — Light Mode](docs/screenshots/kanban-light.png)
+![Open Style — Light Mode](docs/screenshots/kanban-light.png)
 
 ---
 
@@ -82,7 +82,7 @@ Install the module:
 odoo -c odoo.conf -i pan_style_pro
 ```
 
-Or via **Apps** in the Odoo backend — search for `Style Pro`.
+Or via **Apps** in the Odoo backend — search for `Open Style`.
 
 On Enterprise, `pan_style_pro_enterprise` auto-installs for home menu and dark mode support.
 
@@ -94,7 +94,7 @@ On Enterprise, `pan_style_pro_enterprise` auto-installs for home menu and dark m
 |---|---|---|---|
 | `pan_style_pro` | `web` | No | All base styling, navbar search, app icons |
 | `pan_style_pro_enterprise` | `pan_style_pro`, `web_enterprise` | Yes | Home menu, dark mode tokens |
-| `pan_style_pro_search` | `pan_style_pro`, `mail` | Yes | Smart search in every search bar and dropdown: separate words in any order, typo tolerance, best match first, also in descriptions and the chatter. Off by default; switch on in Settings > Style Pro > Search. See [docs/SMART_SEARCH.md](docs/SMART_SEARCH.md). |
+| `pan_style_pro_search` | `pan_style_pro`, `mail` | Yes | Smart search in every search bar and dropdown: separate words in any order, typo tolerance, best match first, also in descriptions and the chatter. Off by default; switch on in Settings > Open Style > Search. See [docs/SMART_SEARCH.md](docs/SMART_SEARCH.md). |
 
 ---
 
