@@ -1,11 +1,11 @@
 {
-    "name": "Style Pro — Knowledge",
-    "version": "19.0.1.0.0",
-    "summary": "Style Pro for the public Knowledge sidebar: a caret only where pages sit underneath",
+    "name": "Open Style — Knowledge",
+    "version": "19.0.1.0.1",
+    "summary": "Open Style for the public Knowledge sidebar: a caret only where pages sit underneath",
     "description": """
         The public Knowledge sidebar draws the same caret on every row and only
         on hover. This marks the rows that have children, so the caret shows
-        there and nowhere else. Auto-installs with Style Pro and website_knowledge.
+        there and nowhere else. Auto-installs with Open Style and website_knowledge.
     """,
     "author": "Pantalytics",
     "website": "https://pantalytics.com",

@@ -1,0 +1,609 @@
+2026-12-11 06:05:48,508 1 WARNING ? odoo.tools.config: option --without-demo: since 19.0, invalid boolean value: 'all', assume True 
+2026-12-11 06:05:48,508 1 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-11 06:05:48,508 1 INFO ? odoo: Odoo version 19.0-20261203 
+2026-12-11 06:05:48,508 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-11 06:05:48,508 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/19.0', '/mnt/extra-addons', '/usr/lib/python3/dist-packages/addons']) 
+2026-12-11 06:05:48,509 1 INFO ? odoo: database: odoo@pan_style_ci_db:5432 
+2026-12-11 06:05:49,137 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on da1e48e41f9e:8069 
+2026-12-11 06:05:49,166 1 INFO ci_style odoo.tests.common: Importing test framework 
+2026-12-11 06:05:49,208 1 INFO ci_style odoo.modules.loading: Initializing database ci_style 
+2026-12-11 06:05:51,265 1 INFO ci_style odoo.modules.loading: loading 1 modules... 
+2026-12-11 06:05:51,266 1 INFO ci_style odoo.modules.loading: Loading module base (1/1) 
+2026-12-11 06:05:51,299 1 INFO ci_style odoo.registry: module base: creating or updating database tables 
+2026-12-11 06:05:51,703 1 INFO ci_style odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2026-12-11 06:05:51,704 1 INFO ci_style odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2026-12-11 06:05:51,704 1 INFO ci_style odoo.models: Prepare computation of ir.module.module.views_by_module 
+2026-12-11 06:05:51,840 1 INFO ci_style odoo.models: Prepare computation of res.partner.user_id 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.complete_name 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.lang 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.company_registry 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.commercial_company_name 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.properties 
+2026-12-11 06:05:51,841 1 INFO ci_style odoo.models: Prepare computation of res.partner.partner_share 
+2026-12-11 06:05:51,892 1 INFO ci_style odoo.models: Prepare computation of res.currency.decimal_places 
+2026-12-11 06:05:51,936 1 INFO ci_style odoo.models: Prepare computation of res.company.uses_default_logo 
+2026-12-11 06:05:51,936 1 INFO ci_style odoo.models: Prepare computation of res.company.logo_web 
+2026-12-11 06:05:51,940 1 INFO ci_style odoo.models: Computing parent_path for table res_company... 
+2026-12-11 06:05:51,991 1 INFO ci_style odoo.models: Prepare computation of res.users.signature 
+2026-12-11 06:05:51,991 1 INFO ci_style odoo.models: Prepare computation of res.users.share 
+2026-12-11 06:05:53,929 1 INFO ci_style odoo.modules.loading: loading base/data/res_bank.xml 
+2026-12-11 06:05:53,938 1 INFO ci_style odoo.modules.loading: loading base/data/res.lang.csv 
+2026-12-11 06:05:53,983 1 INFO ci_style odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-12-11 06:05:54,036 1 INFO ci_style odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-12-11 06:05:54,116 1 INFO ci_style odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-12-11 06:05:54,926 1 INFO ci_style odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-12-11 06:05:54,938 1 INFO ci_style odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-12-11 06:05:55,857 1 INFO ci_style odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-12-11 06:05:55,872 1 INFO ci_style odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-12-11 06:05:56,866 1 INFO ci_style odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-12-11 06:05:56,892 1 INFO ci_style odoo.modules.loading: loading base/security/base_groups.xml 
+2026-12-11 06:05:57,283 1 INFO ci_style odoo.modules.loading: loading base/security/base_security.xml 
+2026-12-11 06:05:57,549 1 INFO ci_style odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml 
+2026-12-11 06:05:57,570 1 INFO ci_style odoo.modules.loading: loading base/views/base_menus.xml 
+2026-12-11 06:05:57,696 1 INFO ci_style odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-12-11 06:05:57,731 1 INFO ci_style odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-12-11 06:05:57,743 1 INFO ci_style odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-12-11 06:05:58,133 1 INFO ci_style odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-12-11 06:05:58,429 1 INFO ci_style odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-12-11 06:05:58,463 1 INFO ci_style odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-12-11 06:05:58,494 1 INFO ci_style odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-12-11 06:05:58,541 1 INFO ci_style odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-12-11 06:05:58,573 1 INFO ci_style odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-12-11 06:05:58,624 1 INFO ci_style odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-12-11 06:05:58,665 1 INFO ci_style odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-12-11 06:05:58,903 1 INFO ci_style odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-12-11 06:05:58,939 1 INFO ci_style odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-12-11 06:05:58,976 1 INFO ci_style odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-12-11 06:05:59,015 1 INFO ci_style odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-12-11 06:05:59,048 1 INFO ci_style odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-12-11 06:05:59,128 1 INFO ci_style odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-12-11 06:05:59,167 1 INFO ci_style odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2026-12-11 06:05:59,173 1 INFO ci_style odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-12-11 06:05:59,195 1 INFO ci_style odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-12-11 06:05:59,204 1 INFO ci_style odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-12-11 06:05:59,216 1 INFO ci_style odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-12-11 06:05:59,252 1 INFO ci_style odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-12-11 06:05:59,274 1 INFO ci_style odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-12-11 06:05:59,362 1 INFO ci_style odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-12-11 06:05:59,432 1 INFO ci_style odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-12-11 06:05:59,558 1 INFO ci_style odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-12-11 06:05:59,563 1 INFO ci_style odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-12-11 06:05:59,572 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-12-11 06:05:59,600 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-12-11 06:05:59,630 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-12-11 06:05:59,649 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-12-11 06:05:59,681 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-12-11 06:05:59,698 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-12-11 06:05:59,718 1 INFO ci_style odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-12-11 06:05:59,740 1 INFO ci_style odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-12-11 06:05:59,765 1 INFO ci_style odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-12-11 06:05:59,801 1 INFO ci_style odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-12-11 06:05:59,835 1 INFO ci_style odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-12-11 06:05:59,872 1 INFO ci_style odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-12-11 06:06:00,005 1 INFO ci_style odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-12-11 06:06:00,053 1 INFO ci_style odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-12-11 06:06:00,115 1 INFO ci_style odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-12-11 06:06:00,172 1 INFO ci_style odoo.modules.loading: loading base/views/res_groups_views.xml 
+2026-12-11 06:06:00,238 1 INFO ci_style odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-12-11 06:06:00,366 1 INFO ci_style odoo.modules.loading: loading base/views/res_users_apikeys_views.xml 
+2026-12-11 06:06:00,375 1 INFO ci_style odoo.modules.loading: loading base/views/res_device_views.xml 
+2026-12-11 06:06:00,407 1 INFO ci_style odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2026-12-11 06:06:00,418 1 INFO ci_style odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-12-11 06:06:00,430 1 INFO ci_style odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-12-11 06:06:00,470 1 INFO ci_style odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-12-11 06:06:00,924 1 INFO ci_style odoo.modules.loading: Module base loaded in 9.66s, 8458 queries (+8458 other) 
+2026-12-11 06:06:00,924 1 INFO ci_style odoo.modules.loading: 1 modules loaded in 9.66s, 8458 queries (+8458 extra) 
+2026-12-11 06:06:00,928 1 INFO ci_style odoo.modules.loading: updating modules list 
+2026-12-11 06:06:00,930 1 INFO ci_style odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-11 06:06:02,302 1 INFO ci_style odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Open Style', 'Open Style Search', 'Products & Pricelists'] to user __system__ #1 via n/a 
+2026-12-11 06:06:02,392 1 INFO ci_style odoo.modules.loading: loading 31 modules... 
+2026-12-11 06:06:02,393 1 INFO ci_style odoo.modules.loading: Loading module rpc (2/31) 
+2026-12-11 06:06:02,416 1 INFO ci_style odoo.modules.loading: Module rpc loaded in 0.02s, 9 queries (+9 other) 
+2026-12-11 06:06:02,416 1 INFO ci_style odoo.modules.loading: Loading module uom (3/31) 
+2026-12-11 06:06:02,422 1 INFO ci_style odoo.registry: module uom: creating or updating database tables 
+2026-12-11 06:06:02,472 1 INFO ci_style odoo.modules.loading: loading uom/data/uom_data.xml 
+2026-12-11 06:06:02,589 1 INFO ci_style odoo.modules.loading: loading uom/security/uom_security.xml 
+2026-12-11 06:06:02,595 1 INFO ci_style odoo.modules.loading: loading uom/security/ir.model.access.csv 
+2026-12-11 06:06:02,608 1 INFO ci_style odoo.modules.loading: loading uom/views/uom_uom_views.xml 
+2026-12-11 06:06:02,665 1 INFO ci_style odoo.modules.loading: Module uom loaded in 0.25s, 230 queries (+230 other) 
+2026-12-11 06:06:02,665 1 INFO ci_style odoo.modules.loading: Loading module web (4/31) 
+2026-12-11 06:06:02,706 1 INFO ci_style odoo.registry: module web: creating or updating database tables 
+2026-12-11 06:06:03,275 1 INFO ci_style odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-12-11 06:06:03,288 1 INFO ci_style odoo.modules.loading: loading web/security/web_security.xml 
+2026-12-11 06:06:03,309 1 INFO ci_style odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-12-11 06:06:03,396 1 INFO ci_style odoo.modules.loading: loading web/views/report_templates.xml 
+2026-12-11 06:06:03,530 1 INFO ci_style odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-12-11 06:06:03,554 1 INFO ci_style odoo.modules.loading: loading web/views/partner_view.xml 
+2026-12-11 06:06:03,566 1 INFO ci_style odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-12-11 06:06:03,574 1 INFO ci_style odoo.modules.loading: loading web/views/memory_template.xml 
+2026-12-11 06:06:03,582 1 INFO ci_style odoo.modules.loading: loading web/views/speedscope_config_wizard.xml 
+2026-12-11 06:06:03,596 1 INFO ci_style odoo.modules.loading: loading web/views/neutralize_views.xml 
+2026-12-11 06:06:03,609 1 INFO ci_style odoo.modules.loading: loading web/views/ir_ui_view_views.xml 
+2026-12-11 06:06:03,623 1 INFO ci_style odoo.modules.loading: loading web/data/ir_attachment.xml 
+2026-12-11 06:06:03,630 1 INFO ci_style odoo.modules.loading: loading web/data/report_layout.xml 
+2026-12-11 06:06:03,713 1 INFO ci_style odoo.modules.loading: Module web loaded in 1.05s, 1242 queries (+1242 other) 
+2026-12-11 06:06:03,713 1 INFO ci_style odoo.modules.loading: Loading module api_doc (5/31) 
+2026-12-11 06:06:03,722 1 INFO ci_style odoo.registry: module api_doc: creating or updating database tables 
+2026-12-11 06:06:03,750 1 INFO ci_style odoo.modules.loading: loading api_doc/security/res_groups.xml 
+2026-12-11 06:06:03,783 1 INFO ci_style odoo.modules.loading: loading api_doc/views/docclient.xml 
+2026-12-11 06:06:03,821 1 INFO ci_style odoo.modules.loading: Module api_doc loaded in 0.11s, 64 queries (+64 other) 
+2026-12-11 06:06:03,821 1 INFO ci_style odoo.modules.loading: Loading module auth_totp (6/31) 
+2026-12-11 06:06:03,847 1 INFO ci_style odoo.registry: module auth_totp: creating or updating database tables 
+2026-12-11 06:06:03,946 1 INFO ci_style odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-12-11 06:06:03,983 1 INFO ci_style odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-12-11 06:06:03,996 1 INFO ci_style odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-12-11 06:06:04,005 1 INFO ci_style odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-12-11 06:06:04,054 1 INFO ci_style odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-12-11 06:06:04,063 1 INFO ci_style odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-12-11 06:06:04,097 1 INFO ci_style odoo.modules.loading: Module auth_totp loaded in 0.28s, 218 queries (+218 other) 
+2026-12-11 06:06:04,097 1 INFO ci_style odoo.modules.loading: Loading module base_import (7/31) 
+2026-12-11 06:06:04,134 1 INFO ci_style odoo.registry: module base_import: creating or updating database tables 
+2026-12-11 06:06:04,604 1 INFO ci_style odoo.modules.loading: loading base_import/security/base_import_security.xml 
+2026-12-11 06:06:04,615 1 INFO ci_style odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-12-11 06:06:04,638 1 INFO ci_style odoo.modules.loading: Module base_import loaded in 0.54s, 974 queries (+974 other) 
+2026-12-11 06:06:04,638 1 INFO ci_style odoo.modules.loading: Loading module base_import_module (8/31) 
+2026-12-11 06:06:04,651 1 INFO ci_style odoo.registry: module base_import_module: creating or updating database tables 
+2026-12-11 06:06:04,731 1 INFO ci_style odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2026-12-11 06:06:04,743 1 INFO ci_style odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2026-12-11 06:06:04,775 1 INFO ci_style odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2026-12-11 06:06:04,843 1 INFO ci_style odoo.modules.loading: Module base_import_module loaded in 0.21s, 172 queries (+172 other) 
+2026-12-11 06:06:04,843 1 INFO ci_style odoo.modules.loading: Loading module base_setup (9/31) 
+2026-12-11 06:06:04,855 1 INFO ci_style odoo.registry: module base_setup: creating or updating database tables 
+2026-12-11 06:06:04,913 1 INFO ci_style odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-12-11 06:06:04,920 1 INFO ci_style odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-12-11 06:06:04,964 1 INFO ci_style odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-12-11 06:06:04,992 1 INFO ci_style odoo.modules.loading: Module base_setup loaded in 0.15s, 152 queries (+152 other) 
+2026-12-11 06:06:04,992 1 INFO ci_style odoo.modules.loading: Loading module bus (10/31) 
+2026-12-11 06:06:05,017 1 INFO ci_style odoo.registry: module bus: creating or updating database tables 
+2026-12-11 06:06:05,138 1 INFO ci_style odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-12-11 06:06:05,166 1 INFO ci_style odoo.modules.loading: Module bus loaded in 0.17s, 159 queries (+159 other) 
+2026-12-11 06:06:05,167 1 INFO ci_style odoo.modules.loading: Loading module pan_style_pro (11/31) 
+2026-12-11 06:06:05,210 1 INFO ci_style odoo.registry: module pan_style_pro: creating or updating database tables 
+2026-12-11 06:06:05,723 1 INFO ci_style odoo.modules.loading: loading pan_style_pro/security/ir.model.access.csv 
+2026-12-11 06:06:05,735 1 INFO ci_style odoo.modules.loading: loading pan_style_pro/security/pan_view_rules.xml 
+2026-12-11 06:06:05,758 1 INFO ci_style odoo.modules.loading: loading pan_style_pro/views/res_config_settings_views.xml 
+2026-12-11 06:06:05,802 1 INFO ci_style odoo.modules.loading: Module pan_style_pro loaded in 0.64s, 1079 queries (+1079 other) 
+2026-12-11 06:06:05,803 1 INFO ci_style odoo.modules.loading: Loading module web_tour (12/31) 
+2026-12-11 06:06:05,816 1 INFO ci_style odoo.registry: module web_tour: creating or updating database tables 
+2026-12-11 06:06:05,823 1 INFO ci_style odoo.models: Prepare computation of res.users.tour_enabled 
+2026-12-11 06:06:05,923 1 INFO ci_style odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-12-11 06:06:05,934 1 INFO ci_style odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-12-11 06:06:05,999 1 INFO ci_style odoo.modules.loading: Module web_tour loaded in 0.20s, 180 queries (+180 other) 
+2026-12-11 06:06:05,999 1 INFO ci_style odoo.modules.loading: Loading module auth_passkey (13/31) 
+2026-12-11 06:06:06,048 1 INFO ci_style odoo.registry: module auth_passkey: creating or updating database tables 
+2026-12-11 06:06:06,130 1 INFO ci_style odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml 
+2026-12-11 06:06:06,163 1 INFO ci_style odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml 
+2026-12-11 06:06:06,183 1 INFO ci_style odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml 
+2026-12-11 06:06:06,196 1 INFO ci_style odoo.modules.loading: loading auth_passkey/views/res_users_views.xml 
+2026-12-11 06:06:06,226 1 INFO ci_style odoo.modules.loading: loading auth_passkey/security/ir.model.access.csv 
+2026-12-11 06:06:06,237 1 INFO ci_style odoo.modules.loading: loading auth_passkey/security/security.xml 
+2026-12-11 06:06:06,284 1 INFO ci_style odoo.modules.loading: Module auth_passkey loaded in 0.28s, 218 queries (+218 other) 
+2026-12-11 06:06:06,284 1 INFO ci_style odoo.modules.loading: Loading module html_editor (14/31) 
+2026-12-11 06:06:06,507 1 INFO ci_style odoo.registry: module html_editor: creating or updating database tables 
+2026-12-11 06:06:07,165 1 INFO ci_style odoo.modules.loading: loading html_editor/security/ir.model.access.csv 
+2026-12-11 06:06:07,196 1 INFO ci_style odoo.modules.loading: Module html_editor loaded in 0.91s, 1053 queries (+1053 other) 
+2026-12-11 06:06:07,196 1 INFO ci_style odoo.modules.loading: Loading module iap (15/31) 
+2026-12-11 06:06:07,203 1 INFO ci_style odoo.registry: module iap: creating or updating database tables 
+2026-12-11 06:06:07,304 1 INFO ci_style odoo.modules.loading: loading iap/data/services.xml 
+2026-12-11 06:06:07,313 1 INFO ci_style odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-12-11 06:06:07,325 1 INFO ci_style odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-12-11 06:06:07,336 1 INFO ci_style odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-12-11 06:06:07,378 1 INFO ci_style odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-12-11 06:06:07,421 1 INFO ci_style odoo.modules.loading: Module iap loaded in 0.22s, 186 queries (+186 other) 
+2026-12-11 06:06:07,421 1 INFO ci_style odoo.modules.loading: Loading module mail (16/31) 
+2026-12-11 06:06:07,497 1 INFO ci_style odoo.registry: module mail: creating or updating database tables 
+2026-12-11 06:06:07,803 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2026-12-11 06:06:07,803 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2026-12-11 06:06:07,803 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2026-12-11 06:06:07,803 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.template_id 
+2026-12-11 06:06:07,803 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.followers_type 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.followers_partner_field_name 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.activity_note 
+2026-12-11 06:06:07,804 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2026-12-11 06:06:07,883 1 INFO ci_style odoo.models: Prepare computation of res.users.notification_type 
+2026-12-11 06:06:07,972 1 INFO ci_style odoo.models: Prepare computation of res.partner.email_normalized 
+2026-12-11 06:06:09,851 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-12-11 06:06:09,889 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2026-12-11 06:06:09,908 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-12-11 06:06:09,920 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-12-11 06:06:09,950 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-12-11 06:06:09,965 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml 
+2026-12-11 06:06:09,983 1 INFO ci_style odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2026-12-11 06:06:09,998 1 INFO ci_style odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2026-12-11 06:06:10,026 1 INFO ci_style odoo.modules.loading: loading mail/views/ir_cron_views.xml 
+2026-12-11 06:06:10,047 1 INFO ci_style odoo.modules.loading: loading mail/views/ir_filters_views.xml 
+2026-12-11 06:06:10,077 1 INFO ci_style odoo.modules.loading: loading mail/views/ir_mail_server_views.xml 
+2026-12-11 06:06:10,093 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-12-11 06:06:10,118 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2026-12-11 06:06:10,142 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-12-11 06:06:10,162 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-12-11 06:06:10,211 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2026-12-11 06:06:10,253 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-12-11 06:06:10,290 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-12-11 06:06:10,309 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-12-11 06:06:10,342 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2026-12-11 06:06:10,370 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2026-12-11 06:06:10,398 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2026-12-11 06:06:10,427 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-12-11 06:06:10,447 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2026-12-11 06:06:10,503 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+2026-12-11 06:06:10,544 1 INFO ci_style odoo.modules.loading: loading mail/views/res_role_views.xml 
+2026-12-11 06:06:10,575 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-12-11 06:06:10,728 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2026-12-11 06:06:10,800 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2026-12-11 06:06:10,820 1 INFO ci_style odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-12-11 06:06:10,859 1 INFO ci_style odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2026-12-11 06:06:10,871 1 INFO ci_style odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-12-11 06:06:10,984 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-12-11 06:06:10,998 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2026-12-11 06:06:11,035 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2026-12-11 06:06:11,065 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2026-12-11 06:06:11,095 1 INFO ci_style odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2026-12-11 06:06:11,160 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_activity_type_data.xml 
+2026-12-11 06:06:11,182 1 INFO ci_style odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2026-12-11 06:06:11,191 1 INFO ci_style odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-12-11 06:06:11,354 1 INFO ci_style odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+2026-12-11 06:06:11,363 1 INFO ci_style odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-12-11 06:06:11,631 1 INFO ci_style odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-12-11 06:06:11,705 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-12-11 06:06:11,714 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2026-12-11 06:06:11,741 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-12-11 06:06:11,770 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2026-12-11 06:06:11,791 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-12-11 06:06:11,812 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-12-11 06:06:11,833 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2026-12-11 06:06:11,846 1 INFO ci_style odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-12-11 06:06:11,890 1 INFO ci_style odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-12-11 06:06:11,914 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-12-11 06:06:11,946 1 INFO ci_style odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-12-11 06:06:11,971 1 INFO ci_style odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-12-11 06:06:12,036 1 INFO ci_style odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-12-11 06:06:12,124 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-12-11 06:06:12,172 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-12-11 06:06:12,440 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss/discuss_menus.xml 
+2026-12-11 06:06:12,448 1 INFO ci_style odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml 
+2026-12-11 06:06:12,475 1 INFO ci_style odoo.modules.loading: loading mail/views/res_company_views.xml 
+2026-12-11 06:06:12,494 1 INFO ci_style odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+2026-12-11 06:06:12,507 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+2026-12-11 06:06:12,518 1 INFO ci_style odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+2026-12-11 06:06:12,537 1 INFO ci_style odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+2026-12-11 06:06:12,657 1 INFO ci_style odoo.modules.loading: Module mail loaded in 5.24s, 5012 queries (+5013 other) 
+2026-12-11 06:06:12,657 1 INFO ci_style odoo.modules.loading: Loading module web_unsplash (17/31) 
+2026-12-11 06:06:12,675 1 INFO ci_style odoo.registry: module web_unsplash: creating or updating database tables 
+2026-12-11 06:06:12,738 1 INFO ci_style odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-12-11 06:06:12,794 1 INFO ci_style odoo.modules.loading: Module web_unsplash loaded in 0.14s, 101 queries (+101 other) 
+2026-12-11 06:06:12,794 1 INFO ci_style odoo.modules.loading: Loading module auth_signup (18/31) 
+2026-12-11 06:06:12,819 1 INFO ci_style odoo.registry: module auth_signup: creating or updating database tables 
+2026-12-11 06:06:12,927 1 INFO ci_style odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-12-11 06:06:12,937 1 INFO ci_style odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-12-11 06:06:12,978 1 INFO ci_style odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-12-11 06:06:13,076 1 INFO ci_style odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-12-11 06:06:13,102 1 INFO ci_style odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-12-11 06:06:13,145 1 INFO ci_style odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-12-11 06:06:13,181 1 INFO ci_style odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2026-12-11 06:06:13,191 1 INFO ci_style odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2026-12-11 06:06:13,241 1 INFO ci_style odoo.modules.loading: Module auth_signup loaded in 0.45s, 253 queries (+253 other) 
+2026-12-11 06:06:13,241 1 INFO ci_style odoo.modules.loading: Loading module auth_totp_mail (19/31) 
+2026-12-11 06:06:13,256 1 INFO ci_style odoo.registry: module auth_totp_mail: creating or updating database tables 
+2026-12-11 06:06:13,322 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-12-11 06:06:13,368 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-12-11 06:06:13,458 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2026-12-11 06:06:13,470 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml 
+2026-12-11 06:06:13,496 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-12-11 06:06:13,522 1 INFO ci_style odoo.modules.loading: loading auth_totp_mail/views/templates.xml 
+2026-12-11 06:06:13,557 1 INFO ci_style odoo.modules.loading: Module auth_totp_mail loaded in 0.32s, 189 queries (+189 other) 
+2026-12-11 06:06:13,557 1 INFO ci_style odoo.modules.loading: Loading module base_install_request (20/31) 
+2026-12-11 06:06:13,566 1 INFO ci_style odoo.registry: module base_install_request: creating or updating database tables 
+2026-12-11 06:06:13,656 1 INFO ci_style odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2026-12-11 06:06:13,674 1 INFO ci_style odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2026-12-11 06:06:13,706 1 INFO ci_style odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2026-12-11 06:06:13,743 1 INFO ci_style odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2026-12-11 06:06:13,752 1 INFO ci_style odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2026-12-11 06:06:13,789 1 INFO ci_style odoo.modules.loading: Module base_install_request loaded in 0.23s, 154 queries (+154 other) 
+2026-12-11 06:06:13,789 1 INFO ci_style odoo.modules.loading: Loading module google_gmail (21/31) 
+2026-12-11 06:06:13,807 1 INFO ci_style odoo.registry: module google_gmail: creating or updating database tables 
+2026-12-11 06:06:13,903 1 INFO ci_style odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2026-12-11 06:06:13,934 1 INFO ci_style odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2026-12-11 06:06:13,952 1 INFO ci_style odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2026-12-11 06:06:13,991 1 INFO ci_style odoo.modules.loading: loading google_gmail/views/templates.xml 
+2026-12-11 06:06:14,014 1 INFO ci_style odoo.modules.loading: Module google_gmail loaded in 0.23s, 153 queries (+153 other) 
+2026-12-11 06:06:14,014 1 INFO ci_style odoo.modules.loading: Loading module iap_mail (22/31) 
+2026-12-11 06:06:14,025 1 INFO ci_style odoo.registry: module iap_mail: creating or updating database tables 
+2026-12-11 06:06:14,086 1 INFO ci_style odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-12-11 06:06:14,118 1 INFO ci_style odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+2026-12-11 06:06:14,159 1 INFO ci_style odoo.modules.loading: Module iap_mail loaded in 0.14s, 70 queries (+70 other) 
+2026-12-11 06:06:14,159 1 INFO ci_style odoo.modules.loading: Loading module mail_bot (23/31) 
+2026-12-11 06:06:14,175 1 INFO ci_style odoo.registry: module mail_bot: creating or updating database tables 
+2026-12-11 06:06:14,250 1 INFO ci_style odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-12-11 06:06:14,282 1 INFO ci_style odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-12-11 06:06:14,304 1 INFO ci_style odoo.modules.loading: Module mail_bot loaded in 0.15s, 109 queries (+109 other) 
+2026-12-11 06:06:14,304 1 INFO ci_style odoo.modules.loading: Loading module microsoft_outlook (24/31) 
+2026-12-11 06:06:14,325 1 INFO ci_style odoo.registry: module microsoft_outlook: creating or updating database tables 
+2026-12-11 06:06:14,402 1 INFO ci_style odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml 
+2026-12-11 06:06:14,429 1 INFO ci_style odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml 
+2026-12-11 06:06:14,447 1 INFO ci_style odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml 
+2026-12-11 06:06:14,479 1 INFO ci_style odoo.modules.loading: loading microsoft_outlook/views/templates.xml 
+2026-12-11 06:06:14,505 1 INFO ci_style odoo.modules.loading: Module microsoft_outlook loaded in 0.20s, 156 queries (+156 other) 
+2026-12-11 06:06:14,506 1 INFO ci_style odoo.modules.loading: Loading module pan_style_pro_search (25/31) 
+2026-12-11 06:06:14,622 1 INFO ci_style odoo.registry: module pan_style_pro_search: creating or updating database tables 
+2026-12-11 06:06:15,510 1 INFO ci_style odoo.modules.loading: loading pan_style_pro_search/security/pan_style_pro_search_groups.xml 
+2026-12-11 06:06:15,520 1 INFO ci_style odoo.modules.loading: loading pan_style_pro_search/security/ir.model.access.csv 
+2026-12-11 06:06:15,534 1 INFO ci_style odoo.modules.loading: loading pan_style_pro_search/data/ir_cron.xml 
+2026-12-11 06:06:15,626 1 INFO ci_style odoo.modules.loading: loading pan_style_pro_search/views/res_config_settings_views.xml 
+2026-12-11 06:06:15,696 1 INFO ci_style odoo.modules.loading: Module pan_style_pro_search loaded in 1.19s, 1677 queries (+1677 other) 
+2026-12-11 06:06:15,696 1 INFO ci_style odoo.modules.loading: Loading module phone_validation (26/31) 
+2026-12-11 06:06:15,848 1 INFO ci_style odoo.registry: module phone_validation: creating or updating database tables 
+2026-12-11 06:06:15,872 1 INFO ci_style odoo.models: Prepare computation of res.partner.phone_sanitized 
+2026-12-11 06:06:16,803 1 INFO ci_style odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-12-11 06:06:16,817 1 INFO ci_style odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-12-11 06:06:16,863 1 INFO ci_style odoo.modules.loading: loading phone_validation/views/res_partner_views.xml 
+2026-12-11 06:06:16,879 1 INFO ci_style odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-12-11 06:06:16,910 1 INFO ci_style odoo.modules.loading: Module phone_validation loaded in 1.21s, 1683 queries (+1683 other) 
+2026-12-11 06:06:16,910 1 INFO ci_style odoo.modules.loading: Loading module privacy_lookup (27/31) 
+2026-12-11 06:06:16,927 1 INFO ci_style odoo.registry: module privacy_lookup: creating or updating database tables 
+2026-12-11 06:06:17,062 1 INFO ci_style odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2026-12-11 06:06:17,146 1 INFO ci_style odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2026-12-11 06:06:17,184 1 INFO ci_style odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2026-12-11 06:06:17,212 1 INFO ci_style odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2026-12-11 06:06:17,286 1 INFO ci_style odoo.modules.loading: Module privacy_lookup loaded in 0.38s, 300 queries (+300 other) 
+2026-12-11 06:06:17,286 1 INFO ci_style odoo.modules.loading: Loading module product (28/31) 
+2026-12-11 06:06:17,345 1 INFO ci_style odoo.registry: module product: creating or updating database tables 
+2026-12-11 06:06:18,165 1 INFO ci_style odoo.modules.loading: loading product/data/product_data.xml 
+2026-12-11 06:06:18,219 1 INFO ci_style odoo.modules.loading: loading product/security/product_security.xml 
+2026-12-11 06:06:18,327 1 INFO ci_style odoo.modules.loading: loading product/security/ir.model.access.csv 
+2026-12-11 06:06:18,355 1 INFO ci_style odoo.modules.loading: loading product/wizard/product_label_layout_views.xml 
+2026-12-11 06:06:18,375 1 INFO ci_style odoo.modules.loading: loading product/wizard/update_product_attribute_value_views.xml 
+2026-12-11 06:06:18,388 1 INFO ci_style odoo.modules.loading: loading product/views/product_tag_views.xml 
+2026-12-11 06:06:18,410 1 INFO ci_style odoo.modules.loading: loading product/views/product_views.xml 
+2026-12-11 06:06:18,572 1 INFO ci_style odoo.modules.loading: loading product/views/res_config_settings_views.xml 
+2026-12-11 06:06:18,596 1 INFO ci_style odoo.modules.loading: loading product/views/product_attribute_views.xml 
+2026-12-11 06:06:18,655 1 INFO ci_style odoo.modules.loading: loading product/views/product_attribute_value_views.xml 
+2026-12-11 06:06:18,663 1 INFO ci_style odoo.modules.loading: loading product/views/product_category_views.xml 
+2026-12-11 06:06:18,691 1 INFO ci_style odoo.modules.loading: loading product/views/product_combo_views.xml 
+2026-12-11 06:06:18,713 1 INFO ci_style odoo.modules.loading: loading product/views/product_document_views.xml 
+2026-12-11 06:06:18,742 1 INFO ci_style odoo.modules.loading: loading product/views/product_pricelist_item_views.xml 
+2026-12-11 06:06:18,783 1 INFO ci_style odoo.modules.loading: loading product/views/product_pricelist_views.xml 
+2026-12-11 06:06:18,819 1 INFO ci_style odoo.modules.loading: loading product/views/product_supplierinfo_views.xml 
+2026-12-11 06:06:18,853 1 INFO ci_style odoo.modules.loading: loading product/views/product_template_attribute_line_views.xml 
+2026-12-11 06:06:18,861 1 INFO ci_style odoo.modules.loading: loading product/views/product_template_views.xml 
+2026-12-11 06:06:18,943 1 INFO ci_style odoo.modules.loading: loading product/views/res_country_group_views.xml 
+2026-12-11 06:06:18,961 1 INFO ci_style odoo.modules.loading: loading product/views/res_partner_views.xml 
+2026-12-11 06:06:18,979 1 INFO ci_style odoo.modules.loading: loading product/views/uom_views.xml 
+2026-12-11 06:06:19,001 1 INFO ci_style odoo.modules.loading: loading product/report/product_reports.xml 
+2026-12-11 06:06:19,042 1 INFO ci_style odoo.modules.loading: loading product/report/product_product_templates.xml 
+2026-12-11 06:06:19,080 1 INFO ci_style odoo.modules.loading: loading product/report/product_template_templates.xml 
+2026-12-11 06:06:19,107 1 INFO ci_style odoo.modules.loading: loading product/report/product_packaging.xml 
+2026-12-11 06:06:19,115 1 INFO ci_style odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml 
+2026-12-11 06:06:19,197 1 INFO ci_style odoo.modules.loading: Module product loaded in 1.91s, 1658 queries (+1658 other) 
+2026-12-11 06:06:19,198 1 INFO ci_style odoo.modules.loading: Loading module partner_autocomplete (29/31) 
+2026-12-11 06:06:19,230 1 INFO ci_style odoo.registry: module partner_autocomplete: creating or updating database tables 
+2026-12-11 06:06:19,350 1 INFO ci_style odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-12-11 06:06:19,379 1 INFO ci_style odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-12-11 06:06:19,404 1 INFO ci_style odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+2026-12-11 06:06:19,428 1 INFO ci_style odoo.modules.loading: Module partner_autocomplete loaded in 0.23s, 144 queries (+144 other) 
+2026-12-11 06:06:19,428 1 INFO ci_style odoo.modules.loading: Loading module sms (30/31) 
+2026-12-11 06:06:19,539 1 INFO ci_style odoo.registry: module sms: creating or updating database tables 
+2026-12-11 06:06:19,556 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2026-12-11 06:06:19,556 1 INFO ci_style odoo.models: Prepare computation of ir.actions.server.sms_method 
+2026-12-11 06:06:20,831 1 INFO ci_style odoo.modules.loading: loading sms/data/iap_service_data.xml 
+2026-12-11 06:06:20,842 1 INFO ci_style odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-12-11 06:06:20,890 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+2026-12-11 06:06:20,903 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+2026-12-11 06:06:20,913 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+2026-12-11 06:06:20,924 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-12-11 06:06:20,942 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-12-11 06:06:20,954 1 INFO ci_style odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2026-12-11 06:06:20,968 1 INFO ci_style odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2026-12-11 06:06:20,998 1 INFO ci_style odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-12-11 06:06:21,022 1 INFO ci_style odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-12-11 06:06:21,045 1 INFO ci_style odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-12-11 06:06:21,072 1 INFO ci_style odoo.modules.loading: loading sms/views/iap_account_views.xml 
+2026-12-11 06:06:21,090 1 INFO ci_style odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-12-11 06:06:21,130 1 INFO ci_style odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-12-11 06:06:21,161 1 INFO ci_style odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-12-11 06:06:21,192 1 INFO ci_style odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-12-11 06:06:21,236 1 INFO ci_style odoo.modules.loading: Module sms loaded in 1.81s, 2274 queries (+2274 other) 
+2026-12-11 06:06:21,236 1 INFO ci_style odoo.modules.loading: Loading module snailmail (31/31) 
+2026-12-11 06:06:21,368 1 INFO ci_style odoo.registry: module snailmail: creating or updating database tables 
+2026-12-11 06:06:21,623 1 INFO ci_style odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+2026-12-11 06:06:21,631 1 INFO ci_style odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-12-11 06:06:21,675 1 INFO ci_style odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-12-11 06:06:21,700 1 INFO ci_style odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-12-11 06:06:21,728 1 INFO ci_style odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-12-11 06:06:21,766 1 INFO ci_style odoo.modules.loading: Module snailmail loaded in 0.53s, 470 queries (+470 other) 
+2026-12-11 06:06:21,766 1 INFO ci_style odoo.modules.loading: 31 modules loaded in 19.37s, 20339 queries (+20340 extra) 
+2026-12-11 06:06:22,456 1 INFO ci_style odoo.modules.loading: Modules loaded. 
+2026-12-11 06:06:22,467 1 INFO ci_style odoo.registry: Registry changed, signaling through the database 
+2026-12-11 06:06:22,470 1 INFO ci_style odoo.registry: Registry loaded in 33.331s 
+2026-12-11 06:06:22,470 1 INFO ci_style odoo.service.server: Starting post tests 
+2026-12-11 06:06:22,502 1 INFO ci_style odoo.addons.base.models.ir_qweb: Pregenerating assets bundles 
+2026-12-11 06:06:23,380 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/4198ecd/api_doc.assets.min.js (id:20) 
+2026-12-11 06:06:23,393 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/5dddc34/bus.websocket_worker_assets.min.js (id:21) 
+2026-12-11 06:06:23,400 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cda5a00/html_editor.assets_history_diff.min.js (id:22) 
+2026-12-11 06:06:23,407 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/74b6762/html_editor.assets_image_cropper.min.js (id:23) 
+2026-12-11 06:06:23,500 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/94cce05/mail.assets_discuss_public_test_tours.min.js (id:24) 
+2026-12-11 06:06:23,509 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/da5ab60/mail.assets_lamejs.min.js (id:25) 
+2026-12-11 06:06:23,601 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1dbe9be/mail.assets_odoo_sfu.min.js (id:26) 
+2026-12-11 06:06:24,516 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/a59d698/mail.assets_public.min.js (id:27) 
+2026-12-11 06:06:24,535 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/snailmail.report_assets_snailmail.min.js (id:28) 
+2026-12-11 06:06:24,626 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/9f69fb3/web.__assets_tests_call__.min.js (id:29) 
+2026-12-11 06:06:24,635 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/382b446/web._assets_jquery.min.js (id:30) 
+2026-12-11 06:06:24,655 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/abff13b/web.ace_lib.min.js (id:31) 
+2026-12-11 06:06:24,665 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/479fd9e/web.assets_clickbot.min.js (id:32) 
+2026-12-11 06:06:24,772 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cdc13d4/web.assets_emoji.min.js (id:33) 
+2026-12-11 06:06:25,168 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/7bbb766/web.assets_frontend_lazy.min.js (id:34) 
+2026-12-11 06:06:25,176 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/50713af/web.assets_frontend_minimal.min.js (id:35) 
+2026-12-11 06:06:25,252 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/83d48be/web.assets_tests.min.js (id:36) 
+2026-12-11 06:06:27,592 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/6213da3/web.assets_unit_tests.min.js (id:37) 
+2026-12-11 06:06:29,396 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/1228fb3/web.assets_unit_tests_setup.min.js (id:38) 
+2026-12-11 06:06:30,881 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/877c839/web.assets_web.min.js (id:39) 
+2026-12-11 06:06:30,898 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/91bf5ff/web.chartjs_lib.min.js (id:40) 
+2026-12-11 06:06:30,914 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/53b8263/web.fullcalendar_lib.min.js (id:41) 
+2026-12-11 06:06:30,937 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/31ded61/web.qunit_suite_tests.min.js (id:42) 
+2026-12-11 06:06:30,971 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/9219c22/web.report_assets_common.min.js (id:43) 
+2026-12-11 06:06:30,976 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.report_assets_pdf.min.js (id:44) 
+2026-12-11 06:06:32,529 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/0c1c9ae/web.tests_assets.min.js (id:45) 
+2026-12-11 06:06:32,576 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/53051c2/web_tour.interactive.min.js (id:46) 
+2026-12-11 06:06:32,578 1 INFO ci_style odoo.addons.base.models.ir_qweb: JS Assets bundles generated in 9.375000715255737 seconds 
+2026-12-11 06:06:32,977 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/309d08b/api_doc.assets.min.css (id:47) 
+2026-12-11 06:06:32,981 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/bus.websocket_worker_assets.min.css (id:48) 
+2026-12-11 06:06:32,989 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/a95ae67/html_editor.assets_history_diff.min.css (id:49) 
+2026-12-11 06:06:32,994 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/99055b6/html_editor.assets_image_cropper.min.css (id:50) 
+2026-12-11 06:06:32,998 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/mail.assets_discuss_public_test_tours.min.css (id:51) 
+2026-12-11 06:06:33,001 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/mail.assets_lamejs.min.css (id:52) 
+2026-12-11 06:06:33,004 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/mail.assets_odoo_sfu.min.css (id:53) 
+2026-12-11 06:06:33,609 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/ca4cc0e/mail.assets_public.min.css (id:54) 
+2026-12-11 06:06:33,655 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/3f4a9e7/snailmail.report_assets_snailmail.min.css (id:55) 
+2026-12-11 06:06:33,660 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.__assets_tests_call__.min.css (id:56) 
+2026-12-11 06:06:33,663 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web._assets_jquery.min.css (id:57) 
+2026-12-11 06:06:33,666 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.ace_lib.min.css (id:58) 
+2026-12-11 06:06:33,668 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_clickbot.min.css (id:59) 
+2026-12-11 06:06:33,671 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_emoji.min.css (id:60) 
+2026-12-11 06:06:34,354 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/ff1c908/web.assets_frontend.min.css (id:61) 
+2026-12-11 06:06:35,006 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/ff1c908/web.assets_frontend_lazy.min.css (id:62) 
+2026-12-11 06:06:35,010 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_frontend_minimal.min.css (id:63) 
+2026-12-11 06:06:35,014 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.assets_tests.min.css (id:64) 
+2026-12-11 06:06:35,020 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/63fc97a/web.assets_unit_tests.min.css (id:65) 
+2026-12-11 06:06:36,055 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/3ea8144/web.assets_unit_tests_setup.min.css (id:66) 
+2026-12-11 06:06:37,081 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/7bb7f01/web.assets_web.min.css (id:67) 
+2026-12-11 06:06:38,240 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cebdf00/web.assets_web_dark.min.css (id:68) 
+2026-12-11 06:06:39,353 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/22b15dc/web.assets_web_print.min.css (id:69) 
+2026-12-11 06:06:39,359 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.chartjs_lib.min.css (id:70) 
+2026-12-11 06:06:39,363 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.fullcalendar_lib.min.css (id:71) 
+2026-12-11 06:06:39,369 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web.qunit_suite_tests.min.css (id:72) 
+2026-12-11 06:06:39,945 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/87ad9cf/web.report_assets_common.min.css (id:73) 
+2026-12-11 06:06:39,953 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/0617c20/web.report_assets_pdf.min.css (id:74) 
+2026-12-11 06:06:41,031 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/b0397ad/web.tests_assets.min.css (id:75) 
+2026-12-11 06:06:41,035 1 INFO ci_style odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/cf83e13/web_tour.interactive.min.css (id:76) 
+2026-12-11 06:06:41,036 1 INFO ci_style odoo.addons.base.models.ir_qweb: CSS Assets bundles generated in 8.457927465438843 seconds 
+2026-12-11 06:06:41,056 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_detail: Starting TestDetail.test_card_title_is_marked ... 
+2026-12-11 06:06:41,095 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_detail: Starting TestDetail.test_detail_is_a_part_of_the_view ... 
+2026-12-11 06:06:41,112 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_detail: Starting TestDetail.test_page_loads_when_the_database_is_older_than_the_code ... 
+2026-12-11 06:06:41,131 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 53 checked, 0 removed 
+2026-12-11 06:06:41,137 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_detail: Starting TestDetailUi.test_detail_button ... 
+2026-12-11 06:06:41,237 1 WARNING ci_style odoo.addons.pan_style_pro.tests.test_detail.TestDetailUi.test_detail_button: websocket-client module is not installed 
+2026-12-11 06:06:41,237 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_detail: skipped TestDetailUi.test_detail_button : websocket-client module is not installed 
+2026-12-11 06:06:41,240 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-11 06:06:41,460 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_admin_sees_all ... 
+2026-12-11 06:06:41,496 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_owner_model_and_type_are_fixed ... 
+2026-12-11 06:06:41,545 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_row_goes_with_user ... 
+2026-12-11 06:06:41,576 1 INFO ci_style odoo.models.unlink: User #1 deleted discuss.channel.member records with IDs: [4] 
+2026-12-11 06:06:41,623 1 INFO ci_style odoo.models.unlink: User #1 deleted res.users records with IDs: [6] 
+2026-12-11 06:06:41,626 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_save_get_reset ... 
+2026-12-11 06:06:41,668 1 INFO ci_style odoo.models.unlink: User #5 deleted pan.view records with IDs: [7] 
+2026-12-11 06:06:41,676 1 INFO ci_style odoo.models.unlink: User #5 deleted pan.view records with IDs: [8] 
+2026-12-11 06:06:41,679 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_shape_is_checked ... 
+2026-12-11 06:06:41,752 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_shared_view ... 
+2026-12-11 06:06:41,785 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: write on record ids: [29], uid: 5, model: pan.view 
+2026-12-11 06:06:41,796 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: write on record ids: [29], uid: 5, model: pan.view 
+2026-12-11 06:06:41,811 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: unlink on record ids: [29], uid: 5, model: pan.view 
+2026-12-11 06:06:41,821 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: unlink on record ids: [29], uid: 5, model: pan.view 
+2026-12-11 06:06:41,847 1 INFO ci_style odoo.models.unlink: User #1 deleted pan.view records with IDs: [29] 
+2026-12-11 06:06:41,852 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_unknown_model_or_sort_field_is_refused ... 
+2026-12-11 06:06:41,891 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_unknown_sort_field_is_skipped_on_load ... 
+2026-12-11 06:06:41,911 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanView.test_views_are_per_user ... 
+2026-12-11 06:06:41,959 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: write on record ids: [36], uid: 6, model: pan.view 
+2026-12-11 06:06:41,976 1 INFO ci_style odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: unlink on record ids: [36], uid: 6, model: pan.view 
+2026-12-11 06:06:41,987 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-12-11 06:06:41,994 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanViewSession.test_session_info_carries_views ... 
+2026-12-11 06:06:42,237 1 INFO ci_style odoo.addons.base.models.res_users: Login successful for login:melle from n/a 
+2026-12-11 06:06:42,249 1 INFO ci_style odoo.addons.base.models.ir_http: Generating routing map for key None 
+2026-12-11 06:06:42,284 1 INFO ci_style werkzeug: 127.0.0.1 - - [11/Dec/2026 06:06:42] "POST /web/dataset/call_kw#pan.view.save HTTP/1.1" 200 - 14 0.008 0.029
+2026-12-11 06:06:42,342 1 INFO ci_style werkzeug: 127.0.0.1 - - [11/Dec/2026 06:06:42] "POST /web/session/get_session_info HTTP/1.1" 200 - 64 0.028 0.026
+2026-12-11 06:06:42,349 1 INFO ci_style odoo.addons.base.models.res_users: Login successful for login:ron from n/a 
+2026-12-11 06:06:42,382 1 INFO ci_style werkzeug: 127.0.0.1 - - [11/Dec/2026 06:06:42] "POST /web/session/get_session_info HTTP/1.1" 200 - 25 0.011 0.015
+2026-12-11 06:06:42,384 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanViewSession.test_session_info_survives_code_before_upgrade ... 
+2026-12-11 06:06:42,390 1 INFO ci_style odoo.addons.base.models.res_users: Login successful for login:admin from n/a 
+2026-12-11 06:06:42,399 1 INFO ci_style odoo.addons.base.models.ir_http: Generating routing map for key None 
+2026-12-11 06:06:42,478 1 INFO ci_style werkzeug: 127.0.0.1 - - [11/Dec/2026 06:06:42] "POST /web/session/get_session_info HTTP/1.1" 200 - 77 0.033 0.047
+2026-12-11 06:06:42,485 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-12-11 06:06:42,490 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: Starting TestPanViewDefaults.test_action_defaults_are_not_saved ... 
+2026-12-11 06:06:42,497 1 WARNING ci_style odoo.addons.pan_style_pro.tests.test_pan_view.TestPanViewDefaults.test_action_defaults_are_not_saved: websocket-client module is not installed 
+2026-12-11 06:06:42,497 1 INFO ci_style odoo.addons.pan_style_pro.tests.test_pan_view: skipped TestPanViewDefaults.test_action_defaults_are_not_saved : websocket-client module is not installed 
+2026-12-11 06:06:42,500 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-11 06:06:42,801 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_archived_follow_active_test ... 
+2026-12-11 06:06:42,833 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_column_sort_wins ... 
+2026-12-11 06:06:42,865 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_combines_with_other_filters ... 
+2026-12-11 06:06:42,892 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_dropdown ... 
+2026-12-11 06:06:42,922 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_dropdown_keeps_standard_hits ... 
+2026-12-11 06:06:42,941 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_dropdown_typo ... 
+2026-12-11 06:06:42,962 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_every_word_must_match ... 
+2026-12-11 06:06:42,991 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_internal_reference_and_barcode ... 
+2026-12-11 06:06:43,020 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_properties ... 
+2026-12-11 06:06:43,212 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_ranking_in_list ... 
+2026-12-11 06:06:43,234 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_setting_off ... 
+2026-12-11 06:06:43,390 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_short_words_are_not_fuzzy ... 
+2026-12-11 06:06:43,408 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_short_words_skip_codes ... 
+2026-12-11 06:06:43,471 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_typo ... 
+2026-12-11 06:06:43,499 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_variants ... 
+2026-12-11 06:06:43,524 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search: Starting TestSmartSearch.test_words_in_any_order ... 
+2026-12-11 06:06:43,552 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-11 06:06:43,947 1 INFO ci_style odoo.addons.auth_signup.models.res_users: Signup email sent for user <pan_colleague> to <p.p@example.com> 
+2026-12-11 06:06:44,056 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_chatter_email_and_note ... 
+2026-12-11 06:06:44,141 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_content_text ... 
+2026-12-11 06:06:44,143 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_cron_builds_what_the_hooks_missed ... 
+2026-12-11 06:06:44,214 1 INFO ci_style odoo.addons.pan_style_pro_search.models.content: Smart search: 5 descriptions and messages to index 
+2026-12-11 06:06:44,240 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_description ... 
+2026-12-11 06:06:44,284 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_description_edit_is_indexed_at_once ... 
+2026-12-11 06:06:44,331 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_dropdowns_and_everywhere_skip_content ... 
+2026-12-11 06:06:44,346 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_field_restricted_by_groups ... 
+2026-12-11 06:06:44,404 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_found_by_a_colleague ... 
+2026-12-11 06:06:44,466 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_index_is_not_readable ... 
+2026-12-11 06:06:44,481 1 INFO ci_style odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 9, model: pan.smart.search.content 
+2026-12-11 06:06:44,495 1 INFO ci_style odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 2, model: pan.smart.search.content 
+2026-12-11 06:06:44,503 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_name_match_ranks_above_content_match ... 
+2026-12-11 06:06:44,547 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_no_access_no_record ... 
+2026-12-11 06:06:44,629 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_portal_users_never_match_the_chatter ... 
+2026-12-11 06:06:44,775 1 INFO ci_style odoo.addons.auth_signup.models.res_users: Signup email sent for user <pan_portal> to <p.p@example.com> 
+2026-12-11 06:06:44,779 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_setting_off ... 
+2026-12-11 06:06:44,878 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_short_words_and_codes_stay_on_the_name ... 
+2026-12-11 06:06:44,925 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_signature_and_quoted_history_are_noise ... 
+2026-12-11 06:06:44,990 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_snippet ... 
+2026-12-11 06:06:45,041 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_system_messages_are_noise ... 
+2026-12-11 06:06:45,081 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_content: Starting TestSmartSearchContent.test_unlinked_message_is_forgotten ... 
+2026-12-11 06:06:45,143 1 INFO ci_style odoo.models.unlink: User #1 deleted mail.message records with IDs: [89] 
+2026-12-11 06:06:45,161 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+2026-12-11 06:06:45,287 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_accent_insensitive ... 
+2026-12-11 06:06:45,381 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_every_eligible_model_gets_the_field ... 
+2026-12-11 06:06:45,455 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_field_added_to_search_view_is_searched ... 
+2026-12-11 06:06:45,551 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_inherited_name_whose_parent_has_no_name_field ... 
+2026-12-11 06:06:45,557 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_linked_fields_from_filter_domain ... 
+2026-12-11 06:06:45,579 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_long_terms_are_a_plain_name_search ... 
+2026-12-11 06:06:45,606 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_no_letter_swaps_for_long_words ... 
+2026-12-11 06:06:45,607 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_sale_order_by_short_customer_words ... 
+2026-12-11 06:06:45,608 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: skipped TestSmartSearchGeneric.test_sale_order_by_short_customer_words : Sales is not installed 
+2026-12-11 06:06:45,608 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_search_everywhere ... 
+2026-12-11 06:06:45,705 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_setting_off_is_a_plain_name_search ... 
+2026-12-11 06:06:45,780 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_setting_off_removes_it_everywhere ... 
+2026-12-11 06:06:45,916 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_short_words_in_linked_record_name ... 
+2026-12-11 06:06:46,191 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_swapped_letters ... 
+2026-12-11 06:06:46,251 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_trigram_index_for_large_tables ... 
+2026-12-11 06:06:46,255 1 INFO ci_style odoo.addons.pan_style_pro_search.models.ir_model: Smart search: creating trigram index res_partner__complete_name_pan_fold_trgm (5 rows) 
+2026-12-11 06:06:46,260 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_typo_in_linked_record_name ... 
+2026-12-11 06:06:46,345 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_unsearchable_paths_are_skipped ... 
+2026-12-11 06:06:46,347 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_usage_ranks_equal_matches ... 
+2026-12-11 06:06:46,438 1 INFO ci_style odoo.addons.pan_style_pro_search.models.usage: Smart search: usage of 100 records in 8 models 
+2026-12-11 06:06:46,566 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_user_without_smart_search_gets_a_plain_name_search ... 
+2026-12-11 06:06:46,733 1 INFO ci_style odoo.addons.auth_signup.models.res_users: Signup email sent for user <pan_portal_search> to <p.p@example.com> 
+2026-12-11 06:06:46,739 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_generic: Starting TestSmartSearchGeneric.test_works_on_a_model_without_configuration ... 
+2026-12-11 06:06:46,792 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+2026-12-11 06:06:47,016 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_partner: Starting TestSmartSearchPartner.test_dropdown ... 
+2026-12-11 06:06:47,041 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_partner: Starting TestSmartSearchPartner.test_email_reference_and_vat ... 
+2026-12-11 06:06:47,099 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_partner: Starting TestSmartSearchPartner.test_person_by_company_and_name_in_any_order ... 
+2026-12-11 06:06:47,152 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_partner: Starting TestSmartSearchPartner.test_ranking_company_before_its_people ... 
+2026-12-11 06:06:47,204 1 INFO ci_style odoo.addons.pan_style_pro_search.tests.test_smart_search_partner: Starting TestSmartSearchPartner.test_typo ... 
+2026-12-11 06:06:47,262 1 INFO ci_style odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2026-12-11 06:06:47,262 1 INFO ci_style odoo.service.server: 74 post-tests in 24.79s, 6210 queries 
+2026-12-11 06:06:47,263 1 INFO ci_style odoo.tests.stats: pan_style_pro: 26 tests 1.44s 1273 queries 
+2026-12-11 06:06:47,263 1 INFO ci_style odoo.tests.stats: pan_style_pro_search: 66 tests 4.75s 4541 queries 
+2026-12-11 06:06:47,263 1 INFO ci_style odoo.tests.result: 0 failed, 0 error(s) of 74 tests when loading database 'ci_style' 
+2026-12-11 06:06:47,263 1 INFO ci_style odoo.service.server: Initiating shutdown 
+2026-12-11 06:06:47,263 1 INFO ci_style odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-11 06:06:47,405 1 INFO ci_style odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  
