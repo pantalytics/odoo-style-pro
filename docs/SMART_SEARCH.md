@@ -13,9 +13,9 @@ is one extra option on top of it.
 
 ## Switching it on
 
-Settings > Style Pro > Search > **Use smart search**. Off by default.
+Settings > Open Style > Search > **Use smart search**. Off by default.
 
-- The module installs automatically with `pan_style_pro`. Installing Style Pro
+- The module installs automatically with `pan_style_pro`. Installing Open Style
   never changes how search behaves until someone ticks the box.
 - The box applies to all internal users at once. It is a standard Odoo group
   toggle (`group_pan_smart_search` implies `group_smart_search` on
@@ -34,7 +34,7 @@ Settings > Style Pro > Search > **Use smart search**. Off by default.
 
 ## Search everything at once
 
-Style Pro's navbar search (and Ctrl+K, then `/`) opens Odoo's command palette
+Open Style's navbar search (and Ctrl+K, then `/`) opens Odoo's command palette
 on menus. With smart search on, from 3 characters it also shows **Records**:
 the best matches across the user's main models, ranked on one relevance scale,
 at most 4 per model and 12 in total; Enter opens the record.
@@ -371,7 +371,7 @@ the IAP server.
 
 | Where | What | Default |
 |---|---|---|
-| Settings > Style Pro > Search | Use smart search | off |
+| Settings > Open Style > Search | Use smart search | off |
 | System parameter `pan_style_pro_search.word_similarity_threshold` | Typo tolerance: lower finds more, with more noise | 0.5 |
 
 ## Known behaviour
