@@ -27,3 +27,4 @@ pan_style_pro_enterprise/static/src/css/
 .env
 *.env.local
 shots/
+*.log
