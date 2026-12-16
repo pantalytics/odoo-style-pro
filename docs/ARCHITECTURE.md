@@ -2,7 +2,7 @@
 
 ## Overview
 
-`odoo-style-pro` consists of four Odoo modules that override Odoo's default UI without modifying core files:
+`odoo-open-style` consists of four Odoo modules that override Odoo's default UI without modifying core files:
 
 - **`pan_style_pro`** — Community-compatible base (depends only on `web`)
 - **`pan_style_pro_enterprise`** — Enterprise bridge (auto-installs when `web_enterprise` is present)

@@ -57,7 +57,7 @@ No third-party CSS framework. No overrides that break on update. Just tokens and
 ### As Git Submodule (Odoo.sh / self-hosted)
 
 ```bash
-git submodule add git@github.com:pantalytics/odoo-style-pro.git addons/odoo-style-pro
+git submodule add git@github.com:pantalytics/odoo-open-style.git addons/odoo-open-style
 git commit -m "Add pantalytics theme"
 git push
 ```
@@ -67,13 +67,13 @@ In Odoo.sh: **Settings → Submodules → Add submodule**, then add the deploy k
 ### Manual
 
 ```bash
-git clone https://github.com/pantalytics/odoo-style-pro /path/to/addons/odoo-style-pro
+git clone https://github.com/pantalytics/odoo-open-style /path/to/addons/odoo-open-style
 ```
 
 Add to `odoo.conf`:
 
 ```ini
-addons_path = /path/to/addons/odoo-style-pro,...
+addons_path = /path/to/addons/odoo-open-style,...
 ```
 
 Install the module:
