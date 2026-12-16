@@ -2,7 +2,7 @@
 
 ## Project
 
-`odoo-style-pro` — Open Style by Pantalytics (formerly Style Pro) for Odoo 19 and 20 (Community + Enterprise).
+`odoo-open-style` — Open Style by Pantalytics (formerly Style Pro) for Odoo 19 and 20 (Community + Enterprise).
 
 Gives Odoo a modern, consumer-grade look and feel (think Linear/Vercel) using the Pantalytics brand. Four Odoo modules: `pan_style_pro` (Community-compatible base), `pan_style_pro_enterprise` (auto-install bridge for Enterprise features), `pan_style_pro_knowledge` (auto-install bridge for the public Knowledge sidebar) and `pan_style_pro_search` (smart search in every model, off by default; see docs/SMART_SEARCH.md).
 

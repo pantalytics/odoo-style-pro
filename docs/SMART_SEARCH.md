@@ -414,4 +414,4 @@ tools/ci.sh install   # installs pan_style_pro, pan_style_pro_search and product
 
 To check a whole database: switch the setting on and, per eligible model, run a
 smart search for a word from one of its own records. See the sweep in
-pantalytics/odoo-style-pro#19.
+pantalytics/odoo-open-style#19.
