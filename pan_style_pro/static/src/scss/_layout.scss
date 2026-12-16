@@ -137,6 +137,23 @@
   box-shadow: var(--pan-shadow-sm) !important;
 }
 
+// Op een telefoon trekt Odoo het sheet met een negatieve marge tot de rand van
+// het scherm, gelijk aan zijn eigen --formView-sheetBg-padding-x. Onze vaste
+// padding hierboven past daar niet bij: het sheet krimpt, de notebook-tabs en
+// de rij Taal + wereldbol steken er rechts buiten. Onder md volgen we Odoo.
+@media (max-width: 767.98px) {
+  .o_form_sheet_bg {
+    padding-left: var(--formView-sheetBg-padding-x) !important;
+    padding-right: var(--formView-sheetBg-padding-x) !important;
+  }
+
+  .o_form_sheet {
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+  }
+}
+
 // Sectie headers in formulieren
 .o_horizontal_separator {
   color: var(--pan-text-secondary) !important;
