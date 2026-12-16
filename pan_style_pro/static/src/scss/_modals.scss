@@ -68,6 +68,35 @@
   color: var(--pan-text) !important;
 }
 
+// ─── Formulier in een dialoog ─────────────────────────────────────────────────
+
+// Odoo tekent een formulier in een dialoog (Mijn voorkeuren, een wizard)
+// zonder kaart: het sheet heeft geen rand en geen padding, en notebook-tabs en
+// groepen lopen met een negatieve marge door tot de rand van de dialoog. Onze
+// kaartstijl uit _layout.scss en onze modal-body padding passen daar niet bij:
+// tabs en de rij Taal + wereldbol steken buiten de kaart, op een telefoon het
+// ergst. In een dialoog volgen we dus Odoo: geen kaart, geen extra padding.
+.modal-body:has(> .o_form_view) {
+  padding: 0 !important;
+}
+
+.modal .o_form_view,
+.modal .o_form_view .o_form_statusbar {
+  background-color: var(--pan-bg) !important;
+}
+
+.modal .o_form_view .o_form_sheet_bg {
+  padding-left: var(--formView-sheetBg-padding-x) !important;
+  padding-right: var(--formView-sheetBg-padding-x) !important;
+  background-color: var(--pan-bg) !important;
+}
+
+.modal .o_form_view .o_form_sheet {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 // ─── Footer ───────────────────────────────────────────────────────────────────
 
 .modal-footer {
